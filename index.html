@@ -2513,13 +2513,25 @@ function priceBlock(ctx, lt, x, y, maxW, ink, o = {}) {
   shineText(ctx, countUp(f.lines[0], lt, o.start || .5), x, y, f.size, ink, clamp((lt - (o.start || .5) - .65) / .8), face, o.align || 'left'); ctx.restore();
   return y + f.size * (face === 'display' ? 1.0 : 1.12);
 }
+/* quick facts: as big as possible in at most two rows. dry = only measure */
 function chipRow(ctx, lt, start, x, y, maxW, o = {}) {
-  const c = chips(); let cx = x, cy = y; const gap = 14, out = [];
-  c.forEach(t => { setFont(ctx, 500, o.size || 32); const w = ctx.measureText(t).width + (o.padX || 24) * 2; if (cx + w > x + maxW && cx > x) { cx = x; cy += (o.size || 32) * 1.5 + 20 + gap; } out.push([t, cx, cy]); cx += w + gap; });
-  if (o.align === 'center') { const rows = {}; out.forEach(r => (rows[r[2]] = rows[r[2]] || []).push(r)); Object.values(rows).forEach(row => { const last = row[row.length - 1]; setFont(ctx, 500, o.size || 32); const rw = last[1] + ctx.measureText(last[0]).width + (o.padX || 24) * 2 - row[0][1]; const off = (maxW - rw) / 2; row.forEach(r => r[1] += off); }); }
-  out.forEach(([t, px, py], i) => { const a = an(lt, start + i * .15); pill(ctx, t, px, py + (1 - a) * 30, { size: o.size || 32, w: 500, bg: o.bg || '#fff', fg: o.fg || PAL().main, padX: o.padX || 24, padY: 10, alpha: a, radius: o.radius }); });
-  return cy + (o.size || 32) * 1.5 + 20;
+  const c = chips(), gap = 14, padX = o.padX || 28; if (!c.length) return y; let z = o.size || 46, rows;
+  for (; ; z -= 2) { setFont(ctx, 500, z); rows = [[]]; let cx = 0;
+    c.forEach(t => { const w = ctx.measureText(t).width + padX * 2; if (cx && cx + w > maxW) { rows.push([]); cx = 0; } rows[rows.length - 1].push([t, cx, w]); cx += w + gap; });
+    if (z <= 30 || (rows.length <= 2 && rows.every(r => r.every(q => q[2] <= maxW)))) break; }
+  const h = z * 1.3 + 20; let i = 0;
+  if (!o.dry) rows.forEach((r, ri) => { const l = r[r.length - 1], off = o.align === 'center' ? (maxW - l[1] - l[2]) / 2 : 0;
+    r.forEach(([t, px]) => { const a = an(lt, start + i++ * .15); pill(ctx, t, x + off + px, y + ri * (h + gap) + (1 - a) * 30, { size: z, w: 500, bg: o.bg || '#fff', fg: o.fg || PAL().main, padX, padY: 10, alpha: a, radius: o.radius, maxW }); }); });
+  return y + rows.length * (h + gap) - gap;
 }
+/* quick facts as plain text; a fact is never split over two lines */
+function factText(ctx, x, y, a, o) {
+  const c = chips(); let z = o.max, rows; if (!c.length) return y;
+  for (; ; z -= 2) { setFont(ctx, 500, z); rows = []; c.forEach(t => { const l = rows.length - 1, j = l >= 0 ? rows[l] + '  ·  ' + t : t; if (l >= 0 && ctx.measureText(j).width <= o.maxW) rows[l] = j; else rows.push(t); }); if (z <= 30 || (rows.length <= 2 && rows.every(r => ctx.measureText(r).width <= o.maxW))) break; }
+  rows.forEach((r, i) => text(ctx, r, x, y + i * z * 1.36 + (1 - a) * 30, { size: z, w: 500, color: o.color, alpha: a, align: o.align || 'left' })); return y + rows.length * z * 1.36;
+}
+/* one text size for all highlights, so that the longest one still fits */
+function featSize(ctx, F, max, min, maxW) { let z = max; for (; z > min; z -= 2) { setFont(ctx, 500, z); if (F.every(t => ctx.measureText(t).width + z * 1.25 <= maxW)) break; } return z; }
 
 /* ======================= EFFECTS ENGINE =======================
    Photo grading, 3D camera and transitions run on the GPU (WebGL2).
@@ -2946,7 +2958,7 @@ function scenePrice(ctx, lt, s) {
     rule(ctx, 80, 1225, 80, an(lt, .35)); label(ctx, T[state.lang].price, 80, 1250, an(lt, .35), { size: 30 });
     const ye = priceBlock(ctx, lt, 74, 1294, 920, '#fff', { max: 120 });
     const nf = fit(ctx, p.priceNote, 400, 34, 26, 920, 1); text(ctx, nf.lines[0], 80, ye + 4, { size: nf.size, w: 400, color: 'rgba(255,255,255,.8)', alpha: an(lt, .7), shadow: false });
-    chipRow(ctx, lt, 1, 80, ye + 64, 920, { bg: P.accent, fg: P.main });
+    chipRow(ctx, lt, 1, 80, ye + 58, 920, { bg: P.accent, fg: P.main });
     urgency(ctx, lt, 1.6, W - 70, 300, 'right'); soldStamp(ctx, lt, .9, 560); return;
   }
   if (L === 'magazine') {
@@ -2956,26 +2968,26 @@ function scenePrice(ctx, lt, s) {
       ctx.strokeStyle = rgba(P.main, .5); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, r - 16, 0, 7); ctx.stroke();
       text(ctx, T[state.lang].price, 0, -110, { size: 28, color: P.main, spacing: 6, align: 'center', shadow: false });
       const f = fit(ctx, UP(p.price || '₹ —'), 700, TS(84), TS(40), r * 1.6, 2, TF()); lines(ctx, f.lines.map(l => countUp(l, lt, .4)), 0, -60 + (2 - f.lines.length) * f.size * .5, f.size, { color: P.main, align: 'center', serif: TF(), w: D().font === 'bold' ? 400 : 700, shadow: false }); ctx.restore(); }
-    let y = 1170; c.forEach((t, i) => { const ca = an(lt, .9 + i * .15); text(ctx, t, 80, y + (1 - ca) * 30, { size: 40, w: 500, alpha: ca }); if (ca > 0) { ctx.save(); ctx.globalAlpha = ca; ctx.fillStyle = P.accent; ctx.fillRect(80, y + 64, 120 * ca, 3); ctx.restore(); } y += 96; });
+    let y = 1150; const cz = c.length ? Math.min(...c.map(t => fit(ctx, t, 500, 54, 32, 500, 1).size)) : 40; c.forEach((t, i) => { const ca = an(lt, .9 + i * .15); text(ctx, t, 80, y + (1 - ca) * 30, { size: cz, w: 500, alpha: ca }); if (ca > 0) { ctx.save(); ctx.globalAlpha = ca; ctx.fillStyle = P.accent; ctx.fillRect(80, y + 78, 120 * ca, 3); ctx.restore(); } y += 108; });
     subText(ctx, p.priceNote, 80, y + 10, an(lt, 1.4), { maxW: 520, max: 32 });
     urgency(ctx, lt, 1.6, W - 70, 300, 'right'); soldStamp(ctx, lt, .9); return;
   }
   if (L === 'bold') {
     drawPhoto(ctx, s.photo, pr, 0); bottomGrad(ctx); chrome(ctx);
-    const a = clamp((lt - .3) / .5); if (a > 0) { ctx.save(); ctx.translate(W / 2, 1360); ctx.rotate(-.05 * a); const k = .6 + .4 * easeBack(a); ctx.scale(k, k); ctx.globalAlpha = Math.min(1, a * 2);
+    const a = clamp((lt - .3) / .5); if (a > 0) { ctx.save(); ctx.translate(W / 2, 1270); ctx.rotate(-.05 * a); const k = .6 + .4 * easeBack(a); ctx.scale(k, k); ctx.globalAlpha = Math.min(1, a * 2);
       rr(ctx, -470, -160, 940, 320, 22); ctx.fillStyle = P.accent; ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 40; ctx.fill(); ctx.shadowBlur = 0;
       text(ctx, T[state.lang].price, -420, -125, { size: 32, w: 700, color: P.main, spacing: 6, shadow: false });
       const f = fit(ctx, UP(p.price || '₹ —'), 700, TS(150), TS(70), 840, 1, TF()); text(ctx, countUp(f.lines[0], lt, .3), -424, -80 + (TS(150) - f.size) * .4, { size: f.size, w: D().font === 'bold' ? 400 : 700, serif: TF(), color: P.main, shadow: false });
       const nf = fit(ctx, p.priceNote, 500, 32, 24, 840, 1); text(ctx, nf.lines[0], -420, 100, { size: nf.size, w: 500, color: rgba(P.main, .8), shadow: false }); ctx.restore(); }
-    chipRow(ctx, lt, 1, 70, 1580, 940, { bg: P.main, fg: '#fff', radius: 8 });
+    chipRow(ctx, lt, 1, 70, 1472, 940, { bg: P.main, fg: '#fff', radius: 8 });
     urgency(ctx, lt, 1.6, W - 70, 300, 'right'); soldStamp(ctx, lt, .9); return;
   }
   if (L === 'minimal') {
     drawPhoto(ctx, s.photo, pr, 0); const g = ctx.createLinearGradient(0, H * .45, 0, H * .82); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.82)'); ctx.fillStyle = g; ctx.fillRect(0, H * .45, W, H * .55); chrome(ctx);
-    label(ctx, T[state.lang].price, 80, 1380, an(lt, .35), { size: 28 });
-    const ye = priceBlock(ctx, lt, 76, 1420, 900, '#fff', { max: 96 });
-    subText(ctx, c.join('  ·  '), 80, ye + 6, an(lt, .9), { max: 34, maxW: 920 });
-    text(ctx, p.priceNote, 80, ye + 66, { size: 28, w: 400, color: 'rgba(255,255,255,.7)', alpha: an(lt, 1.1) });
+    label(ctx, T[state.lang].price, 80, 1290, an(lt, .35), { size: 28 });
+    const ye = priceBlock(ctx, lt, 76, 1330, 900, '#fff', { max: 104 });
+    const yc = factText(ctx, 80, ye + 6, an(lt, .9), { max: 50, maxW: 920, color: '#fff' });
+    text(ctx, p.priceNote, 80, yc + 12, { size: 28, w: 400, color: 'rgba(255,255,255,.7)', alpha: an(lt, 1.1) });
     urgency(ctx, lt, 1.6, W - 70, 300, 'right'); soldStamp(ctx, lt, .9); return;
   }
   if (L === 'frame') {
@@ -2986,31 +2998,32 @@ function scenePrice(ctx, lt, s) {
       rr(ctx, -tw / 2, -90, tw, 180, 20); ctx.fillStyle = P.accent; ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 30; ctx.fill(); ctx.shadowBlur = 0;
       ctx.beginPath(); ctx.arc(-tw / 2 + 36, 0, 12, 0, 7); ctx.fillStyle = P.main; ctx.fill();
       text(ctx, countUp(f.lines[0], lt, .4), 20, -f.size * .55, { size: f.size, w: D().font === 'bold' ? 400 : 700, serif: TF(), color: P.main, align: 'center', shadow: false }); ctx.restore(); }
-    chipRow(ctx, lt, 1, 70, 1430, 940, { align: 'center' });
-    subText(ctx, p.priceNote, W / 2, 1530, an(lt, 1.3), { align: 'center', max: 32 });
+    const yc = chipRow(ctx, lt, 1, 70, 1412, 940, { align: 'center' });
+    subText(ctx, p.priceNote, W / 2, yc + 14, an(lt, 1.3), { align: 'center', max: 32 });
     urgency(ctx, lt, 1.6, W - 70, 300, 'right'); soldStamp(ctx, lt, .9, 700); return;
   }
   if (L === 'glass') {
-    drawPhoto(ctx, s.photo, pr, 0); chrome(ctx); const a = an(lt, .1, .6), y = 1180 + (1 - a) * 140; glass(ctx, 50, y, W - 100, 460, s.photo, a);
+    drawPhoto(ctx, s.photo, pr, 0); chrome(ctx); const a = an(lt, .1, .6), h = c.length ? chipRow(ctx, 0, 9, 104, 300, 872, { dry: true }) + 48 : 330, y = 1650 - h + (1 - a) * 140; glass(ctx, 50, y, W - 100, h, s.photo, a);
     label(ctx, T[state.lang].price, 104, y + 46, an(lt, .35), { size: 30 }); const ye = priceBlock(ctx, lt, 98, y + 92, 860, '#fff', { max: 124 });
-    subText(ctx, p.priceNote, 104, ye + 2, an(lt, .8), { max: 34, maxW: 860 }); chipRow(ctx, lt, 1, 104, y + 330, 880, { size: 30, bg: P.accent, fg: P.main, padX: 22 });
+    subText(ctx, p.priceNote, 104, ye + 2, an(lt, .8), { max: 34, maxW: 860 }); chipRow(ctx, lt, 1, 104, y + 300, 872, { bg: P.accent, fg: P.main });
     urgency(ctx, lt, 1.6, W - 70, 300, 'right'); soldStamp(ctx, lt, .9); return;
   }
   if (L === 'cinema') {
     drawPhoto(ctx, s.photo, pr, 0); scrim(ctx, .46, .88); chrome(ctx); bars(ctx, 1);
     label(ctx, T[state.lang].price, W / 2, 1200, an(lt, .3), { align: 'center', size: 30 }); const k = an(lt, .5, .8); [-1, 1].forEach(d => { if (k > 0) { ctx.fillStyle = P.accent; ctx.fillRect(W / 2 + d * 130 - (d < 0 ? 240 * k : 0), 1218, 240 * k, 2); } });
     const ye = priceBlock(ctx, lt, W / 2, 1254, 940, '#fff', { max: 136, align: 'center' }); subText(ctx, p.priceNote, W / 2, ye + 6, an(lt, .8), { align: 'center', max: 34 });
-    subText(ctx, c.join('   ·   '), W / 2, ye + 80, an(lt, 1.1), { align: 'center', max: 38, color: P.accent, maxW: 960 });
+    factText(ctx, W / 2, ye + 66, an(lt, 1.1), { align: 'center', max: 52, color: P.accent, maxW: 940 });
     urgency(ctx, lt, 1.6, W - 70, 320, 'right'); soldStamp(ctx, lt, .9); return;
   }
   // card
   drawPhoto(ctx, s.photo, pr, 0); bottomGrad(ctx); chrome(ctx);
-  const pa = an(lt, .2), top = 1290 + (1 - pa) * 40;
-  if (pa > 0) { ctx.save(); ctx.globalAlpha = pa; rr(ctx, 44, top, W - 88, 380, TF() === true ? 8 : 36); ctx.fillStyle = rgba(P.main, .88); ctx.fill(); if (TF() === true) { ctx.strokeStyle = rgba(P.accent, .8); ctx.lineWidth = 2; ctx.stroke(); } ctx.restore(); }
-  rule(ctx, 92, top + 42, 80, an(lt, .35)); label(ctx, T[state.lang].price, 92, top + 68, an(lt, .35), { size: 30 });
-  const maxW = c.length ? 540 : 880; priceBlock(ctx, lt, 86, top + 112, maxW, '#fff');
-  const nf = fit(ctx, p.priceNote, 400, 36, 26, maxW, 2); lines(ctx, nf.lines, 92, top + 250 + (1 - an(lt, .7)) * 30, nf.size, { w: 400, color: 'rgba(255,255,255,.85)', alpha: an(lt, .7), shadow: false });
-  c.forEach((t, i) => { const ca = an(lt, 1 + i * .15); pill(ctx, t, 668, top + 96 + i * 82 + (1 - ca) * 30, { size: 32, w: 500, bg: '#fff', fg: P.main, padX: 24, padY: 10, alpha: ca, maxW: 330 }); });
+  const note = !!p.priceNote, cy = note ? 298 : 240, ph = c.length ? chipRow(ctx, 0, 9, 92, cy, 896, { dry: true }) + 44 : cy + 20;
+  const pa = an(lt, .2), top = 1670 - ph + (1 - pa) * 40;
+  if (pa > 0) { ctx.save(); ctx.globalAlpha = pa; rr(ctx, 44, top, W - 88, ph, TF() === true ? 8 : 36); ctx.fillStyle = rgba(P.main, .88); ctx.fill(); if (TF() === true) { ctx.strokeStyle = rgba(P.accent, .8); ctx.lineWidth = 2; ctx.stroke(); } ctx.restore(); }
+  rule(ctx, 92, top + 38, 80, an(lt, .35)); label(ctx, T[state.lang].price, 92, top + 60, an(lt, .35), { size: 30 });
+  priceBlock(ctx, lt, 86, top + 100, 890, '#fff', { max: 116 });
+  if (note) { const nf = fit(ctx, p.priceNote, 400, 40, 28, 890, 1); lines(ctx, nf.lines, 92, top + 230 + (1 - an(lt, .7)) * 30, nf.size, { w: 400, color: 'rgba(255,255,255,.85)', alpha: an(lt, .7), shadow: false }); }
+  chipRow(ctx, lt, 1, 92, top + cy, 896);
   urgency(ctx, lt, 1.6, W - 70, 290, 'right'); soldStamp(ctx, lt, .9);
 }
 function scenePhoto(ctx, lt, s) {
@@ -3065,24 +3078,24 @@ function scenePhoto(ctx, lt, s) {
 function sceneFeatures(ctx, lt, s) {
   const L = D().layout, P = PAL(), ph = state.photos[state.photos.length - 1], F = feats(), Lg = T[state.lang];
   if (L === 'glass') {
-    drawPhoto(ctx, ph, lt / (s.dur + .7), 1); ctx.fillStyle = rgba(P.main, .25); ctx.fillRect(0, 0, W, H); chrome(ctx); const n = F.length, gap = 122, h = 260 + n * gap, a = an(lt, .05, .7), y = Math.max(330, 1000 - h / 2) + (1 - a) * 140; glass(ctx, 60, y, W - 120, h, ph, a);
+    drawPhoto(ctx, ph, lt / (s.dur + .7), 1); ctx.fillStyle = rgba(P.main, .25); ctx.fillRect(0, 0, W, H); chrome(ctx); const n = F.length, gap = 140, h = 250 + n * gap, fz = featSize(ctx, F, 58, 34, 788), a = an(lt, .05, .7), y = Math.max(330, 1000 - h / 2) + (1 - a) * 140; glass(ctx, 60, y, W - 120, h, ph, a);
     label(ctx, Lg.why, 116, y + 50, an(lt, .2), { size: 28 }); title(ctx, Lg.hl, 110, y + 96, an(lt, .3, .9), { max: 84, min: 50, maxW: 840, lines: 1 });
-    F.forEach((t, i) => { const fa = an(lt, .55 + i * .2, .45); pill(ctx, t, 116 + (1 - fa) * -60, y + 224 + i * gap, { size: 42, w: 500, bg: 'rgba(255,255,255,.16)', fg: '#fff', icon: 'tick', iconCol: P.accent, tickCol: P.main, padX: 26, padY: 16, radius: 22, alpha: fa, maxW: 840 }); }); return;
+    F.forEach((t, i) => { const fa = an(lt, .55 + i * .2, .45); pill(ctx, t, 116 + (1 - fa) * -60, y + 224 + i * gap, { size: fz, w: 500, bg: 'rgba(255,255,255,.16)', fg: '#fff', icon: 'tick', iconCol: P.accent, tickCol: P.main, padX: 26, padY: 16, radius: 22, alpha: fa, maxW: 840 }); }); return;
   }
   if (L === 'cinema') {
     drawPhoto(ctx, ph, lt / (s.dur + .7), 1); ctx.fillStyle = rgba(P.main, .72); ctx.fillRect(0, 0, W, H); chrome(ctx); bars(ctx, 1);
-    label(ctx, Lg.why, W / 2, 400, an(lt, .15), { align: 'center', size: 30 }); const ye = title(ctx, Lg.hl, W / 2, 452, an(lt, .3, .9), { max: 92, min: 54, maxW: 920, align: 'center' }), gap = Math.min(160, (1580 - ye) / Math.max(F.length, 1));
-    F.forEach((t, i) => { const a = an(lt, .55 + i * .22, .5), y = ye + 60 + i * gap; const f = fit(ctx, t, 500, 48, 30, 880, 1); text(ctx, f.lines[0], W / 2, y + (1 - a) * 26, { size: f.size, w: 500, align: 'center', alpha: a }); if (i < F.length - 1) rule(ctx, W / 2, y + gap - 34, 60, a, true); }); return;
+    label(ctx, Lg.why, W / 2, 400, an(lt, .15), { align: 'center', size: 30 }); const ye = title(ctx, Lg.hl, W / 2, 452, an(lt, .3, .9), { max: 92, min: 54, maxW: 920, align: 'center' }), gap = Math.min(170, (1600 - ye) / Math.max(F.length, 1)), fz = featSize(ctx, F, 64, 34, 960);
+    F.forEach((t, i) => { const a = an(lt, .55 + i * .22, .5), y = ye + 60 + i * gap; text(ctx, t, W / 2, y + (1 - a) * 26, { size: fz, w: 500, align: 'center', alpha: a }); if (i < F.length - 1) rule(ctx, W / 2, y + gap - 34, 60, a, true); }); return;
   }
   if (L === 'magazine' || L === 'minimal') {
     blurBg(ctx, ph, L === 'minimal' ? .72 : .86); chrome(ctx); if (L === 'magazine') frameLines(ctx);
     const cx = L === 'magazine' ? W / 2 : 90, al = L === 'magazine' ? 'center' : 'left';
     label(ctx, Lg.why, cx, 430, an(lt, .15), { align: al, size: 30 });
     const ye = title(ctx, Lg.hl, cx, 480, an(lt, .3, .9), { max: 88, min: 56, maxW: 900, align: al });
-    const gap = Math.min(150, (1640 - ye - 60) / Math.max(F.length, 1));
+    const gap = Math.min(165, (1660 - ye - 60) / Math.max(F.length, 1)), fz = L === 'magazine' ? featSize(ctx, F, 60, 32, 780) : featSize(ctx, F.map(t => '—  ' + t), 60, 32, 960);
     F.forEach((t, i) => { const a = an(lt, .55 + i * .2, .45), y = ye + 70 + i * gap;
-      if (L === 'magazine') { text(ctx, String(i + 1).padStart(2, '0'), 140, y + (1 - a) * 20, { size: 46, w: 700, color: P.accent, alpha: a, serif: TF() }); text(ctx, t, 250, y + 4 + (1 - a) * 20, { size: 44, w: 500, alpha: a }); }
-      else text(ctx, '—  ' + t, 90, y + (1 - a) * 20, { size: 44, w: 500, alpha: a });
+      if (L === 'magazine') { text(ctx, String(i + 1).padStart(2, '0'), 140, y + (1 - a) * 20, { size: 58, w: 700, color: P.accent, alpha: a, serif: TF() }); text(ctx, t, 260, y + 2 + (1 - a) * 20, { size: fz, w: 500, alpha: a }); }
+      else text(ctx, '—  ' + t, 90, y + (1 - a) * 20, { size: fz, w: 500, alpha: a });
       if (a > 0) { ctx.save(); ctx.globalAlpha = a * .35; ctx.fillStyle = '#fff'; ctx.fillRect(L === 'magazine' ? 140 : 90, y + gap - 24, (L === 'magazine' ? 800 : 900) * a, 1.5); ctx.restore(); } });
     return;
   }
@@ -3090,18 +3103,18 @@ function sceneFeatures(ctx, lt, s) {
     ctx.fillStyle = P.accent; ctx.fillRect(0, 0, W, H); chrome(ctx);
     label(ctx, Lg.why, 70, 420, an(lt, .15), { color: rgba(P.main, .75), shadow: false, size: 30 });
     const ye = title(ctx, Lg.hl, 66, 470, an(lt, .3, .9), { max: 120, min: 60, maxW: 940, color: P.main, shadow: false });
-    const gap = Math.min(140, (1640 - ye - 60) / Math.max(F.length, 1));
-    F.forEach((t, i) => { const fa = an(lt, .55 + i * .2, .45); pill(ctx, t, 70 + (1 - fa) * -120, ye + 60 + i * gap, { size: 44, w: 600, bg: P.main, fg: '#fff', icon: 'tick', iconCol: P.accent, tickCol: P.main, padX: 28, padY: 18, radius: 10, alpha: fa, maxW: 940 }); });
+    const gap = Math.min(156, (1670 - ye - 50) / Math.max(F.length, 1)), fz = featSize(ctx, F, 62, 34, 884);
+    F.forEach((t, i) => { const fa = an(lt, .55 + i * .2, .45); pill(ctx, t, 70 + (1 - fa) * -120, ye + 50 + i * gap, { size: fz, w: 600, bg: P.main, fg: '#fff', icon: 'tick', iconCol: P.accent, tickCol: P.main, padX: 28, padY: 18, radius: 10, alpha: fa, maxW: 940 }); });
     return;
   }
-  if (L === 'split') { mediaBox(ctx, ph, 0, 0, W, 760, lt / (s.dur + .7), 1); splitPanel(ctx, 660, 740); chrome(ctx); }
+  if (L === 'split') { mediaBox(ctx, ph, 0, 0, W, 620, lt / (s.dur + .7), 1); splitPanel(ctx, 520, 600); chrome(ctx); }
   else if (L === 'frame') { patternBg(ctx); chrome(ctx); }
   else { blurBg(ctx, ph, .8); chrome(ctx); }
-  const top = L === 'split' ? 780 : 470;
+  const top = L === 'split' ? 636 : 440;
   rule(ctx, 90, top, 90, an(lt, .1)); label(ctx, Lg.why, 90, top + 30, an(lt, .15), { size: 34 });
   const ye = title(ctx, Lg.hl, 84, top + 78, an(lt, .3, .9), { max: 88, min: 56, maxW: 900 });
-  const gap = Math.min(132, (1640 - ye - 60) / Math.max(F.length, 1));
-  F.forEach((t, i) => { const fa = an(lt, .55 + i * .2, .45); pill(ctx, t, 90 + (1 - fa) * -60, ye + 50 + i * gap, { size: 44, w: 500, bg: L === 'frame' ? '#FBFAF6' : 'rgba(255,255,255,.12)', fg: L === 'frame' ? P.main : '#fff', icon: 'tick', iconCol: P.accent, tickCol: P.main, padX: 28, padY: 18, radius: TF() === true ? 6 : 22, alpha: fa, maxW: 900 }); });
+  const gap = Math.min(150, (1670 - ye - 40) / Math.max(F.length, 1)), fz = Math.min(featSize(ctx, F, 60, 34, 844), Math.floor((gap - 48) / 1.3));
+  F.forEach((t, i) => { const fa = an(lt, .55 + i * .2, .45); pill(ctx, t, 90 + (1 - fa) * -60, ye + 40 + i * gap, { size: fz, w: 500, bg: L === 'frame' ? '#FBFAF6' : 'rgba(255,255,255,.12)', fg: L === 'frame' ? P.main : '#fff', icon: 'tick', iconCol: P.accent, tickCol: P.main, padX: 28, padY: 18, radius: TF() === true ? 6 : 22, alpha: fa, maxW: 900 }); });
 }
 function sceneOutro(ctx, lt, s) {
   const b = state.brand, L = D().layout, P = PAL(), Lg = T[state.lang], ph = state.photos[0], acc = L === 'bold';
