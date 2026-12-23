@@ -76,7 +76,13 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#7C93B3}
 .sty b{font-size:12.5px;display:block}
 .sty.on{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy) inset}
 .dl{font-size:12.5px;font-weight:600;color:#3B4654;margin:12px 0 6px}
-.lays{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.lays{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.fxst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.fxs{border:1.5px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;background:#fff;color:var(--ink);font:inherit;text-align:left;display:flex;flex-direction:column;gap:2px}
+.fxs span{font-size:20px;line-height:1.3}.fxs b{font-size:14px}.fxs small{font-size:12px;color:var(--muted)}
+.fxs.on{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy) inset}
+.fine{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.fine summary{cursor:pointer;font-size:13.5px;font-weight:600;padding:4px 0}
+.fine .grid{margin:10px 0 12px}.tgls{display:flex;flex-wrap:wrap;gap:10px 18px}
 .lay{border:1.5px solid var(--line);border-radius:12px;padding:6px;cursor:pointer;background:#fff;font:inherit;display:flex;flex-direction:column;align-items:center;gap:4px}
 .lay canvas{width:100%;aspect-ratio:9/16;border-radius:7px;background:#0B1520;display:block}
 .lay b{font-size:12px}
@@ -132,7 +138,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#7C93B3}
   .wrap{grid-template-columns:1fr;padding:14px}
   .side{position:static;order:-1}
   .grid,.meters{grid-template-columns:1fr}
-  .lays{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .lays{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .fxst{grid-template-columns:repeat(2,minmax(0,1fr))}
   header{padding:12px 14px}
   header small{display:none}
 }
@@ -176,9 +183,32 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#7C93B3}
       <label class="toggle"><input type="checkbox" id="grainChk"> Film grain</label></div>
   </section>
 
-  <!-- 2 PROPERTY -->
+  <!-- 2 EFFECTS -->
   <section class="card">
-    <h2><span class="n">2</span>Property details</h2>
+    <h2><span class="n">2</span>Video effects</h2>
+    <p class="hint">Pick a style. It sets the camera movement, transitions, photo colours, text animation and music together.</p>
+    <div class="fxst" id="fxBox"></div>
+    <label class="toggle" style="margin-top:14px"><input type="checkbox" data-fx="enhance"> Auto-enhance photos and clips (brightness, colour, sharpness)</label>
+    <details class="fine"><summary>Change individual effects</summary>
+      <div class="grid">
+        <label>Photo colours<select data-fx="look"></select></label>
+        <label>Camera movement<select data-fx="motion"></select></label>
+        <label>Transitions<select data-fx="trans"></select></label>
+        <label>Light effect<select data-fx="overlay"></select></label>
+        <label>Title animation<select data-fx="textAnim"></select></label>
+      </div>
+      <div class="tgls">
+        <label class="toggle"><input type="checkbox" data-fx="hook"> Fast opening (needs 3+ photos)</label>
+        <label class="toggle"><input type="checkbox" data-fx="countUp"> Price counts up</label>
+        <label class="toggle"><input type="checkbox" data-fx="sfx"> Sound effects</label>
+        <label class="toggle"><input type="checkbox" data-fx="beat"> Change scenes on the beat (built-in music)</label>
+      </div>
+    </details>
+  </section>
+
+  <!-- 3 PROPERTY -->
+  <section class="card">
+    <h2><span class="n">3</span>Property details</h2>
     <p class="hint">This text appears on screen and is used to write the voice script.</p>
     <div class="grid">
       <label>Top label<input type="text" data-k="prop.label" placeholder="NEW LISTING"></label>
@@ -195,7 +225,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#7C93B3}
 
   <!-- 2 PHOTOS -->
   <section class="card">
-    <h2><span class="n">3</span>Photos &amp; video clips</h2>
+    <h2><span class="n">4</span>Photos &amp; video clips</h2>
     <p class="hint">The first item is the cover (shown with the price). Add short phone clips (5–8 s) for a real walkthrough feel.</p>
     <div class="drop" id="drop"><b>Tap to add photos or videos</b> or drag them here<br><small>JPG / PNG / MP4 · 4–10 items works best</small></div>
     <input type="file" id="photoFile" accept="image/*,video/*" multiple hidden>
@@ -204,13 +234,14 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#7C93B3}
 
   <!-- 3 VOICE -->
   <section class="card">
-    <h2><span class="n">4</span>Voice-over</h2>
+    <h2><span class="n">5</span>Voice-over</h2>
     <p class="hint">One line for each scene. Each scene stays on screen for as long as its voice line plays.</p>
     <div class="row" style="justify-content:space-between">
       <div class="tabs" id="langTabs" style="min-width:220px"><button data-lang="en" class="on">English</button><button data-lang="ta">தமிழ்</button></div>
       <button class="btn ghost sm" id="regen">↻ Rewrite script from details</button>
     </div>
     <label class="toggle" style="margin-top:12px"><input type="checkbox" id="subsChk"> Show voice text as subtitles</label>
+    <label style="max-width:260px;margin-top:8px">Subtitle style<select data-fx="cap"><option value="words">Highlight each word</option><option value="classic">Simple lines</option></select></label>
     <div class="aibox" id="aiBox"></div>
     <div class="note">You can also tap <b>Record</b> to record a line with your mic, or <b>Upload</b> an audio file recorded on a phone.</div>
     <div id="voiceRows"></div>
@@ -218,8 +249,9 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#7C93B3}
 
   <!-- 4 MUSIC -->
   <section class="card">
-    <h2><span class="n">5</span>Background music</h2>
+    <h2><span class="n">6</span>Background music</h2>
     <div class="tabs" id="musicTabs" style="margin:10px 0 12px"><button data-m="builtin" class="on">Built-in (free)</button><button data-m="upload">My music</button><button data-m="none">No music</button></div>
+    <label id="moodRow" style="max-width:260px;margin-bottom:12px">Music style<select id="moodSel"></select></label>
     <div id="musicUp" style="display:none" class="row"><button class="btn ghost sm" id="musicBtn">Choose MP3</button><span class="note" id="musicName">No file chosen</span><input type="file" id="musicFile" accept="audio/*" hidden></div>
     <div class="vol"><span>Volume</span><input type="range" id="musicVol" min="0" max="100" value="70"><span id="musicVolV">70%</span></div>
     <div class="note">Music is lowered automatically when the voice is speaking.</div>
@@ -231,12 +263,13 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#7C93B3}
   <div class="preview">
     <canvas id="pv" width="1080" height="1920"></canvas>
     <div class="pctl"><button class="pbtn" id="playBtn">▶</button><input type="range" id="scrub" min="0" max="1000" value="0"><span id="tlbl">0.0s</span></div>
-    <div style="color:#8a97a8;font-size:11.5px">Preview is silent · sound is added in the MP4</div>
+    <label class="toggle" style="color:#cfd7e2;font-size:12px"><input type="checkbox" id="pvSound" checked> Play with sound</label>
   </div>
   <div class="card exp">
     <h2>🎬 Create video</h2>
     <div class="stat"><span>Length</span><b id="lenLbl">—</b></div>
-    <div class="stat"><span>Format</span><b>1080×1920 · MP4 · 30 fps</b></div>
+    <div class="stat"><span>Format</span><b id="fmtLbl">1080×1920 · MP4 · 30 fps</b></div>
+    <label style="margin-top:10px">Video quality<select data-fx="quality"></select></label>
     <div class="stat"><span>Reels left this month</span><b id="reelsLeft">—</b></div>
     <label class="toggle" style="margin-top:8px"><input type="checkbox" id="thumbFirst" checked> Start video with cover image</label>
     <div class="bar"><i id="bar"></i></div>
@@ -296,16 +329,18 @@ __MP4MUXER__
 const API_BASE = (() => { try { const q = new URLSearchParams(location.search).get('api'); if (q) localStorage.setItem('reelApi', q); return localStorage.getItem('reelApi') || window.REEL_API_URL || '__API_URL__'; } catch (e) { return window.REEL_API_URL || '__API_URL__'; } })().replace(/\/+$/, '');
 const DEMO = __DEMO_IMAGES__;
 /* ======================= STATE ======================= */
-const W = 1080, H = 1920, FPS = 30;
+const W = 1080, H = 1920; let FPS = 30;
 const state = {
   client: null,
   brand: { name: '', phone: '', tagline: '', main: '#0E1B2A', accent: '#E8BB5C', credit: 'Video by Think Through Technology', logo: null },
   prop: { label: 'NEW LISTING', title: '', location: '', price: '', priceNote: '', chips: '', features: '', badge: '', thumbText: '' },
-  design: { layout: 'card', palette: 'brand', font: 'modern', grain: false }, thumbFirst: true, autoShuffle: true, photos: [], lang: 'en', lines: {}, edited: {}, voices: {}, subs: false,
-  music: { mode: 'builtin', buffer: null, vol: 0.7 }
+  design: { layout: 'card', palette: 'brand', font: 'modern', grain: false },
+  fx: { style: 'cinematic', look: 'cinematic', motion: 'depth', trans: 'cinematic', overlay: 'leak', textAnim: 'rise', hook: false, sfx: true, beat: true, countUp: true, enhance: true, cap: 'words', quality: 'high', seed: 1 }, thumbFirst: true, autoShuffle: true, photos: [], lang: 'en', lines: {}, edited: {}, voices: {}, subs: false,
+  music: { mode: 'builtin', mood: 'auto', buffer: null, vol: 0.7 }
 };
 let photoSeq = 1, TOKEN = '';
 const $ = s => document.querySelector(s);
+const SR = 48000;
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const ease = x => 1 - Math.pow(1 - clamp(x), 3);
 const easeBack = x => { x = clamp(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
@@ -326,7 +361,9 @@ const LAYOUTS = {
   magazine: { name: 'Magazine', trans: 'zoom' },
   bold: { name: 'Bold', trans: 'slide' },
   minimal: { name: 'Minimal', trans: 'fade' },
-  frame: { name: 'Polaroid', trans: 'zoom' }
+  frame: { name: 'Polaroid', trans: 'zoom' },
+  glass: { name: 'Glass', trans: 'fade' },
+  cinema: { name: 'Cinema', trans: 'fade' }
 };
 const PALETTES = {
   brand: { name: 'Brand' },
@@ -363,13 +400,19 @@ async function api(path, opt = {}) {
 
 /* ======================= SCENES / TIMELINE ======================= */
 function buildScenes(withThumb) {
-  const ph = state.photos, base = p => p && p.kind === 'video' ? Math.max(2, p.trimLen) : 0;
-  const s = [...(withThumb && state.thumbFirst ? [{ key: 'thumb', type: 'thumb', name: 'Cover', base: .7 }] : []), { key: 'intro', type: 'intro', name: 'Intro', base: 2.8 },
+  const ph = state.photos, hk = withThumb && state.fx.hook ? hookScene() : null, base = p => p && p.kind === 'video' ? Math.max(2, p.trimLen) : 0;
+  const s = [...(withThumb && state.thumbFirst ? [{ key: 'thumb', type: 'thumb', name: 'Cover', base: .7 }] : []), ...(hk ? [hk] : []), { key: 'intro', type: 'intro', name: 'Intro', base: 2.8 },
              { key: 'price', type: 'price', name: 'Cover + price', base: Math.max(4.6, base(ph[0])), photo: ph[0] }];
   ph.slice(1).forEach((p, i) => s.push({ key: 'ph_' + p.id, type: 'photo', name: (p.kind === 'video' ? 'Clip ' : 'Photo ') + (i + 2) + (p.title ? ' · ' + p.title : ''), base: p.kind === 'video' ? base(p) : 3.2, photo: p, alt: i % 2 }));
   if (feats().length) s.push({ key: 'features', type: 'features', name: 'Highlights', base: 3.8 });
   s.push({ key: 'outro', type: 'outro', name: 'Contact', base: 4.2 });
   return s;
+}
+/* fast opening: photos flash by with one big line of text each */
+function hookScene() {
+  const im = state.photos.filter(p => p.kind === 'image').slice(0, 5); if (im.length < 3) return null;
+  const p = state.prop, txt = [p.title, p.location, chips()[0], p.price].map(x => (x || '').trim()).filter(Boolean), cuts = Math.min(im.length, Math.max(3, txt.length)), cut = beatLen() || .55;
+  return { key: 'hook', type: 'hook', name: 'Fast opening', base: cuts * cut, cuts, cut, imgs: im, txt };
 }
 function timeline() {
   // Voices are laid one after another. A long voice line may continue into the next scene,
@@ -382,6 +425,8 @@ function timeline() {
     const need = v ? s.vEnd + .6 - t : 0;
     s.dur = s.type === 'intro' ? Math.max(s.base, Math.min(need, INTRO_MAX)) : Math.max(s.base, need);
     if (i === sc.length - 1) s.dur = Math.max(s.dur, vc + .9 - t);
+    const bl = beatLen();   // end every scene on the beat of the built-in music
+    if (bl && i < sc.length - 1) { const g = v || s.type === 'thumb' ? bl / 2 : bl, slack = v ? .02 : .2; s.dur = Math.max(1, Math.ceil((t + s.dur) / g - slack)) * g - t; }
     t += s.dur;
   });
   return { scenes: sc, total: t };
@@ -448,28 +493,24 @@ function coverDraw(ctx, img, iw, ih, scale, ox = 0, oy = 0) {
   const s = Math.max(W / iw, H / ih) * scale, dw = iw * s, dh = ih * s;
   ctx.drawImage(img, (W - dw) / 2 + ox, (H - dh) / 2 + oy, dw, dh);
 }
-const mediaSrc = ph => ph.kind === 'video' ? ph.el : ph.src;
 function drawPhoto(ctx, ph, p, alt) {
   if (!ph) { ctx.fillStyle = PAL().main; ctx.fillRect(0, 0, W, H); return; }
-  const r = ph.w / ph.h, mode = ph.mode === 'auto' ? (r > 0.68 ? 'fit' : 'fill') : ph.mode, vid = ph.kind === 'video', amt = vid ? .05 : .14;
-  if (mode === 'fill') {
-    const z = alt ? 1 + amt - amt * p : 1.0 + amt * p;
-    coverDraw(ctx, mediaSrc(ph), ph.w, ph.h, z, vid ? 0 : (alt ? -1 : 1) * (p - .5) * 40, 0);
-  } else {
-    coverDraw(ctx, ph.blur, ph.blur.width, ph.blur.height, 1.1);
-    ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.fillRect(0, 0, W, H);
-    const a2 = vid ? .03 : .08, z = alt ? 1 + a2 - a2 * p : 1.0 + a2 * p;
-    let dw = W * z, dh = dw / r; if (dh > 1250 * z) { dh = 1250 * z; dw = dh * r; }
-    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 18;
-    ctx.drawImage(mediaSrc(ph), (W - dw) / 2, 820 - dh / 2, dw, dh); ctx.restore();
-  }
+  const r = ph.w / ph.h, mode = ph.mode === 'auto' ? (r > .68 && (ph.kind === 'video' || ph.h < 1000) ? 'fit' : 'fill') : ph.mode;
+  if (mode === 'fill') { camDraw(ctx, ph, 0, 0, W, H, p, alt); return; }
+  coverDraw(ctx, ph.blur, ph.blur.width, ph.blur.height, 1.12 + .08 * clamp(p)); ctx.fillStyle = 'rgba(0,0,0,.34)'; ctx.fillRect(0, 0, W, H);
+  let dw = W - 56, dh = dw / r; if (dh > 1180) { dh = 1180; dw = dh * r; }
+  const x = (W - dw) / 2, y = 790 - dh / 2;
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 60; ctx.shadowOffsetY = 22; rr(ctx, x, y, dw, dh, 26); ctx.fillStyle = '#111'; ctx.fill(); ctx.restore();
+  ctx.save(); rr(ctx, x, y, dw, dh, 26); ctx.clip(); camDraw(ctx, ph, x, y, dw, dh, p, alt); ctx.restore();
+  ctx.save(); rr(ctx, x, y, dw, dh, 26); ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 3; ctx.stroke(); ctx.restore();
 }
 function bottomGrad(ctx) {
-  const g = ctx.createLinearGradient(0, H * .46, 0, H * .8), m = PAL().main;
-  g.addColorStop(0, rgba(m, 0)); g.addColorStop(1, rgba(m, .93));
-  ctx.fillStyle = g; ctx.fillRect(0, H * .46, W, H * .54);
+  const g = ctx.createLinearGradient(0, H * .5, 0, H * .84), m = PAL().main;
+  g.addColorStop(0, rgba(m, 0)); g.addColorStop(.55, rgba(m, .62)); g.addColorStop(1, rgba(m, .94));
+  ctx.fillStyle = g; ctx.fillRect(0, H * .5, W, H * .5);
 }
 function chrome(ctx) {
+  ambient(ctx);
   const g = ctx.createLinearGradient(0, 0, 0, 330); g.addColorStop(0, rgba(PAL().main, .5)); g.addColorStop(1, rgba(PAL().main, 0));
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, 330);
   brandTag(ctx, 60, 112);
@@ -484,8 +525,9 @@ function brandTag(ctx, x, y) {
   if (b.logo) { const r = b.logo.width / b.logo.height, lww = Math.min(44 * r, 116), lhh = lww / r; ctx.drawImage(b.logo, x + 24, y + (h - lhh) / 2, lww, lhh); }
   ctx.fillStyle = PAL().main; ctx.textBaseline = 'middle'; ctx.fillText(name, x + 28 + lw, y + h / 2 + 1, 620); ctx.restore();
 }
-function subtitle(ctx, s) {
+function subtitle(ctx, s, k) {
   if (!state.subs || !s) return;
+  if (FX().cap === 'words') { wordCaption(ctx, s, k); return; }
   ctx.save(); setFont(ctx, 500, 34); const L = wrap(ctx, s, 900).slice(0, 2), lh = 46, h = L.length * lh + 28, y = 1700;
   const w = Math.max(...L.map(l => ctx.measureText(l).width)) + 48;
   rr(ctx, (W - w) / 2, y, w, h, 18); ctx.fillStyle = 'rgba(0,0,0,.62)'; ctx.fill();
@@ -532,9 +574,7 @@ function soldStamp(ctx, lt, start, cy = 640) {
 function mediaBox(ctx, ph, x, y, w, h, p, alt, r = 0) {
   ctx.save(); if (r) rr(ctx, x, y, w, h, r); else { ctx.beginPath(); ctx.rect(x, y, w, h); } ctx.clip();
   if (!ph) { ctx.fillStyle = mix(PAL().main, '#ffffff', .18); ctx.fillRect(x, y, w, h); ctx.restore(); return; }
-  const vid = ph.kind === 'video', amt = vid ? .05 : .12, z = alt ? 1 + amt - amt * p : 1 + amt * p;
-  const s = Math.max(w / ph.w, h / ph.h) * z, dw = ph.w * s, dh = ph.h * s, ox = vid ? 0 : (alt ? -1 : 1) * (p - .5) * 30;
-  ctx.drawImage(mediaSrc(ph), x + (w - dw) / 2 + ox, y + (h - dh) / 2, dw, dh); ctx.restore();
+  camDraw(ctx, ph, x, y, w, h, p, alt); ctx.restore();
 }
 let _pat = null, _patKey = '';
 function patternBg(ctx) {
@@ -559,14 +599,14 @@ function polaroid(ctx, ph, cx, cy, w, h, rot, p, alt, caption, a = 1) {
 function label(ctx, s, x, y, a, o = {}) { text(ctx, (s || '').toUpperCase(), x, y + (1 - a) * 30, { size: o.size || 32, color: o.color || PAL().accent, spacing: 8, alpha: a, align: o.align || 'left', shadow: o.shadow !== false }); }
 function title(ctx, s, x, y, a, o = {}) {
   const f = fit(ctx, UP(s), D().font === 'bold' ? 400 : 700, TS(o.max || 92), TS(o.min || 54), o.maxW || 936, o.lines || 2, TF());
-  return lines(ctx, f.lines, x, y + (1 - a) * (o.dy || 50), f.size, { alpha: a, serif: TF(), w: D().font === 'bold' ? 400 : 700, color: o.color || '#fff', align: o.align || 'left', shadow: o.shadow !== false });
+  return animLines(ctx, f.lines, x, y, f.size, a, { dy: o.dy, serif: TF(), w: D().font === 'bold' ? 400 : 700, color: o.color || '#fff', align: o.align || 'left', shadow: o.shadow !== false });
 }
 function subText(ctx, s, x, y, a, o = {}) { const sf = fit(ctx, s, 400, o.max || 38, 26, o.maxW || 936, 2); return lines(ctx, sf.lines, x, y + (1 - a) * 30, sf.size, { w: 400, color: o.color || 'rgba(255,255,255,.9)', alpha: a, align: o.align || 'left', shadow: o.shadow !== false }); }
 function priceBlock(ctx, lt, x, y, maxW, ink, o = {}) {
   const p = state.prop, face = TF(), f = fit(ctx, UP(p.price || '₹ —'), 700, TS(o.max || 104), TS(56), maxW, 1, face), pp = clamp((lt - (o.start || .5)) / .45);
   if (pp <= 0) return y + f.size; const k = 1.35 - .35 * easeBack(pp), ax = o.align === 'center' ? x : x, cy = y + f.size / 2;
   ctx.save(); ctx.globalAlpha *= Math.min(1, pp * 2); ctx.translate(ax, cy); ctx.scale(k, k); ctx.translate(-ax, -cy);
-  shineText(ctx, f.lines[0], x, y, f.size, ink, clamp((lt - (o.start || .5) - .65) / .8), face, o.align || 'left'); ctx.restore();
+  shineText(ctx, countUp(f.lines[0], lt, o.start || .5), x, y, f.size, ink, clamp((lt - (o.start || .5) - .65) / .8), face, o.align || 'left'); ctx.restore();
   return y + f.size * (face === 'display' ? 1.0 : 1.12);
 }
 function chipRow(ctx, lt, start, x, y, maxW, o = {}) {
@@ -577,54 +617,66 @@ function chipRow(ctx, lt, start, x, y, maxW, o = {}) {
   return cy + (o.size || 32) * 1.5 + 20;
 }
 
+__FX_ENGINE__
+__FX_MUSIC__
+
 /* ======================= SCENE RENDERERS ======================= */
 function sceneIntro(ctx, lt, s, thumb) {
   const L = D().layout, P = PAL(), p = state.prop, ph = state.photos[0], face = TF(), ttl = thumb && p.thumbText ? p.thumbText : (p.title || 'Property title');
   const loc = (y, a, o = {}) => { if (p.location) return pill(ctx, p.location, o.x == null ? 90 : o.x, y + (1 - a) * 40, { size: 42, w: 500, bg: o.bg || 'rgba(255,255,255,.16)', fg: o.fg || '#fff', icon: 'pin', alpha: a, align: o.align || 'left' }); return { h: 0 }; };
   if (L === 'split') {
-    mediaBox(ctx, ph, 0, 0, W, 1120, Math.min(1, lt / 4), 0); splitPanel(ctx, 1000, 1110); chrome(ctx);
+    mediaBox(ctx, ph, 0, 0, W, 1120, lt / 4.5, 0); splitPanel(ctx, 1000, 1110); chrome(ctx);
     label(ctx, p.label, 80, 1160, an(lt, .2));
-    const ye = title(ctx, ttl, 74, 1212, an(lt, .4), { max: 120, min: 64, lines: 2, maxW: 920 });
+    const ye = title(ctx, ttl, 74, 1212, an(lt, .4, .9), { max: 120, min: 64, lines: 2, maxW: 920 });
     loc(ye + 26, an(lt, .75), { x: 80 }); urgency(ctx, lt, 1.1, W - 70, 1010, 'right'); return;
   }
   if (L === 'magazine') {
-    drawPhoto(ctx, ph, Math.min(1, lt / 5), 0); ctx.fillStyle = rgba(P.main, .55); ctx.fillRect(0, 0, W, H); chrome(ctx);
+    drawPhoto(ctx, ph, lt / 5.5, 0); ctx.fillStyle = rgba(P.main, .55); ctx.fillRect(0, 0, W, H); chrome(ctx);
     const a0 = an(lt, .15); rule(ctx, W / 2, 640, 160, a0, true); label(ctx, p.label, W / 2, 680, an(lt, .2), { align: 'center' });
-    const ye = title(ctx, ttl, W / 2, 750, an(lt, .4), { max: 140, min: 70, lines: 3, maxW: 900, align: 'center' });
+    const ye = title(ctx, ttl, W / 2, 750, an(lt, .4, .9), { max: 140, min: 70, lines: 3, maxW: 900, align: 'center' });
     rule(ctx, W / 2, ye + 30, 160, an(lt, .6), true); loc(ye + 80, an(lt, .75), { x: W / 2, align: 'center' }); urgency(ctx, lt, 1.1, W / 2, ye + 270, 'center'); return;
   }
   if (L === 'bold') {
     ctx.fillStyle = P.accent; ctx.fillRect(0, 0, W, H); chrome(ctx);
     const a1 = an(lt, .15); if (a1 > 0) pill(ctx, (p.label || '').toUpperCase(), 70 - (1 - a1) * 200, 300, { size: 34, w: 700, bg: P.main, fg: P.accent, radius: 8, padX: 22, padY: 10 });
-    const ye = title(ctx, ttl, 66, 400, an(lt, .35), { max: 170, min: 90, lines: 3, maxW: 950, color: P.main, shadow: false, dy: 80 });
+    const ye = title(ctx, ttl, 66, 400, an(lt, .35, .9), { max: 170, min: 90, lines: 3, maxW: 950, color: P.main, shadow: false, dy: 80 });
     const bh = Math.max(380, Math.min(760, 1640 - ye - 140)), a2 = an(lt, .6, .6);
-    if (a2 > 0) { ctx.save(); ctx.globalAlpha = a2; mediaBox(ctx, ph, 70, ye + 50 + (1 - a2) * 120, W - 140, bh, Math.min(1, lt / 4), 0, 28); ctx.restore(); }
+    if (a2 > 0) { ctx.save(); ctx.globalAlpha = a2; mediaBox(ctx, ph, 70, ye + 50 + (1 - a2) * 120, W - 140, bh, lt / 4.5, 0, 28); ctx.restore(); }
     loc(ye + 50 + bh + 30, an(lt, .9), { x: 70, bg: P.main, fg: '#fff' }); urgency(ctx, lt, 1.2, W - 70, 300, 'right'); return;
   }
   if (L === 'minimal') {
-    drawPhoto(ctx, ph, Math.min(1, lt / 5), 0); const g = ctx.createLinearGradient(0, H * .42, 0, H * .82); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.8)'); ctx.fillStyle = g; ctx.fillRect(0, H * .42, W, H * .58); chrome(ctx);
+    drawPhoto(ctx, ph, lt / 5.5, 0); const g = ctx.createLinearGradient(0, H * .42, 0, H * .82); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.8)'); ctx.fillStyle = g; ctx.fillRect(0, H * .42, W, H * .58); chrome(ctx);
     label(ctx, p.label, 80, 1330, an(lt, .25), { size: 28 });
-    const ye = title(ctx, ttl, 76, 1375, an(lt, .45), { max: 96, min: 56, lines: 2, maxW: 900 });
+    const ye = title(ctx, ttl, 76, 1375, an(lt, .45, .9), { max: 96, min: 56, lines: 2, maxW: 900 });
     loc(ye + 22, an(lt, .75), { x: 80, bg: 'rgba(255,255,255,.18)' }); urgency(ctx, lt, 1.1, W - 70, 300, 'right'); return;
   }
   if (L === 'frame') {
     patternBg(ctx); chrome(ctx);
-    const a = an(lt, .1, .6); polaroid(ctx, ph, W / 2, 720 + (1 - a) * 80, 800, 640, -.035 * a, Math.min(1, lt / 4), 0, '', a);
+    const a = an(lt, .1, .6); polaroid(ctx, ph, W / 2, 720 + (1 - a) * 80, 800, 640, -.035 * a, lt / 4.5, 0, '', a);
     label(ctx, p.label, W / 2, 1180, an(lt, .45), { align: 'center' });
-    const ye = title(ctx, ttl, W / 2, 1230, an(lt, .6), { max: 110, min: 60, lines: 2, maxW: 920, align: 'center' });
+    const ye = title(ctx, ttl, W / 2, 1230, an(lt, .6, .9), { max: 110, min: 60, lines: 2, maxW: 920, align: 'center' });
     loc(ye + 26, an(lt, .85), { x: W / 2, align: 'center' }); urgency(ctx, lt, 1.2, W - 90, 330, 'right'); return;
   }
+  if (L === 'glass') {
+    drawPhoto(ctx, ph, lt / 4.5, 0); chrome(ctx); const f = fit(ctx, UP(ttl), D().font === 'bold' ? 400 : 700, TS(116), TS(60), 870, 2, TF()), h = 170 + f.lines.length * f.size * 1.18 + (p.location ? 110 : 0), a = an(lt, .1, .7), y = 1640 - h + (1 - a) * 160; glass(ctx, 50, y, W - 100, h, ph, a);
+    label(ctx, p.label, 104, y + 52, an(lt, .35)); const ye = title(ctx, ttl, 98, y + 104, an(lt, .45, .9), { max: 116, min: 60, lines: 2, maxW: 870 });
+    loc(ye + 26, an(lt, .85), { x: 104, bg: P.accent, fg: P.main }); urgency(ctx, lt, 1.1, W - 70, 300, 'right'); return;
+  }
+  if (L === 'cinema') {
+    drawPhoto(ctx, ph, lt / 4.5, 0); scrim(ctx, .42, .86); chrome(ctx); bars(ctx, an(lt, 0, .9));
+    label(ctx, p.label, W / 2, 1130, an(lt, .3), { align: 'center', size: 30 }); const ye = title(ctx, ttl, W / 2, 1186, an(lt, .45, .9), { max: 118, min: 60, lines: 2, maxW: 920, align: 'center' });
+    rule(ctx, W / 2, ye + 26, 200, an(lt, .8, .7), true); if (p.location) text(ctx, p.location, W / 2, ye + 58, { size: 42, w: 500, align: 'center', alpha: an(lt, .9) }); urgency(ctx, lt, 1.1, W - 70, 320, 'right'); return;
+  }
   // card (default)
-  if (ph && thumb) { drawPhoto(ctx, ph, 0, 0); ctx.fillStyle = rgba(P.main, .55); ctx.fillRect(0, 0, W, H); }
-  else if (ph) { coverDraw(ctx, ph.blur, ph.blur.width, ph.blur.height, 1.1 + lt * .02); ctx.fillStyle = rgba(P.main, .66); ctx.fillRect(0, 0, W, H); }
+  if (ph) { drawPhoto(ctx, ph, lt / 4.5, 0); const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, rgba(P.main, .30)); g.addColorStop(.3, rgba(P.main, .62)); g.addColorStop(.62, rgba(P.main, .70)); g.addColorStop(1, rgba(P.main, .45)); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ambient(ctx); }
   else { ctx.fillStyle = P.main; ctx.fillRect(0, 0, W, H); }
   brandTag(ctx, 90, 470 + (1 - an(lt, 0, .5)) * -30);
   rule(ctx, 90, 700, 120, an(lt, .15)); label(ctx, p.label, 90, 740, an(lt, .2), { size: 38 });
-  const ye = title(ctx, ttl, 84, 800, an(lt, .4), { max: face === true ? 150 : 160, min: 80, lines: 3, maxW: 920, dy: 70 });
+  const ye = title(ctx, ttl, 84, 800, an(lt, .4, .9), { max: face === true ? 150 : 160, min: 80, lines: 3, maxW: 920, dy: 70 });
   loc(ye + 30, an(lt, .75)); urgency(ctx, lt, 1.1, 90, ye + 210, 'left');
 }
 function scenePrice(ctx, lt, s) {
-  const L = D().layout, p = state.prop, P = PAL(), c = chips(), pr = lt / s.dur;
+  const L = D().layout, p = state.prop, P = PAL(), c = chips(), pr = lt / (s.dur + .7);
   if (L === 'split') {
     mediaBox(ctx, s.photo, 0, 0, W, 1180, pr, 0); splitPanel(ctx, 1080, 1170); chrome(ctx);
     rule(ctx, 80, 1225, 80, an(lt, .35)); label(ctx, T[state.lang].price, 80, 1250, an(lt, .35), { size: 30 });
@@ -639,7 +691,7 @@ function scenePrice(ctx, lt, s) {
     if (a > 0) { const k = .4 + .6 * easeBack(a); ctx.save(); ctx.translate(cx, cy); ctx.scale(k, k); ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fillStyle = P.accent; ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 40; ctx.fill(); ctx.shadowBlur = 0;
       ctx.strokeStyle = rgba(P.main, .5); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, r - 16, 0, 7); ctx.stroke();
       text(ctx, T[state.lang].price, 0, -110, { size: 28, color: P.main, spacing: 6, align: 'center', shadow: false });
-      const f = fit(ctx, UP(p.price || '₹ —'), 700, TS(84), TS(40), r * 1.6, 2, TF()); lines(ctx, f.lines, 0, -60 + (2 - f.lines.length) * f.size * .5, f.size, { color: P.main, align: 'center', serif: TF(), w: D().font === 'bold' ? 400 : 700, shadow: false }); ctx.restore(); }
+      const f = fit(ctx, UP(p.price || '₹ —'), 700, TS(84), TS(40), r * 1.6, 2, TF()); lines(ctx, f.lines.map(l => countUp(l, lt, .4)), 0, -60 + (2 - f.lines.length) * f.size * .5, f.size, { color: P.main, align: 'center', serif: TF(), w: D().font === 'bold' ? 400 : 700, shadow: false }); ctx.restore(); }
     let y = 1170; c.forEach((t, i) => { const ca = an(lt, .9 + i * .15); text(ctx, t, 80, y + (1 - ca) * 30, { size: 40, w: 500, alpha: ca }); if (ca > 0) { ctx.save(); ctx.globalAlpha = ca; ctx.fillStyle = P.accent; ctx.fillRect(80, y + 64, 120 * ca, 3); ctx.restore(); } y += 96; });
     subText(ctx, p.priceNote, 80, y + 10, an(lt, 1.4), { maxW: 520, max: 32 });
     urgency(ctx, lt, 1.6, W - 70, 300, 'right'); soldStamp(ctx, lt, .9); return;
@@ -649,7 +701,7 @@ function scenePrice(ctx, lt, s) {
     const a = clamp((lt - .3) / .5); if (a > 0) { ctx.save(); ctx.translate(W / 2, 1360); ctx.rotate(-.05 * a); const k = .6 + .4 * easeBack(a); ctx.scale(k, k); ctx.globalAlpha = Math.min(1, a * 2);
       rr(ctx, -470, -160, 940, 320, 22); ctx.fillStyle = P.accent; ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 40; ctx.fill(); ctx.shadowBlur = 0;
       text(ctx, T[state.lang].price, -420, -125, { size: 32, w: 700, color: P.main, spacing: 6, shadow: false });
-      const f = fit(ctx, UP(p.price || '₹ —'), 700, TS(150), TS(70), 840, 1, TF()); text(ctx, f.lines[0], -424, -80 + (TS(150) - f.size) * .4, { size: f.size, w: D().font === 'bold' ? 400 : 700, serif: TF(), color: P.main, shadow: false });
+      const f = fit(ctx, UP(p.price || '₹ —'), 700, TS(150), TS(70), 840, 1, TF()); text(ctx, countUp(f.lines[0], lt, .3), -424, -80 + (TS(150) - f.size) * .4, { size: f.size, w: D().font === 'bold' ? 400 : 700, serif: TF(), color: P.main, shadow: false });
       const nf = fit(ctx, p.priceNote, 500, 32, 24, 840, 1); text(ctx, nf.lines[0], -420, 100, { size: nf.size, w: 500, color: rgba(P.main, .8), shadow: false }); ctx.restore(); }
     chipRow(ctx, lt, 1, 70, 1580, 940, { bg: P.main, fg: '#fff', radius: 8 });
     urgency(ctx, lt, 1.6, W - 70, 300, 'right'); soldStamp(ctx, lt, .9); return;
@@ -669,10 +721,23 @@ function scenePrice(ctx, lt, s) {
       const f = fit(ctx, UP(p.price || '₹ —'), 700, TS(100), TS(50), 760, 1, TF()); setFont(ctx, 700, f.size, TF()); const tw = ctx.measureText(f.lines[0]).width + 120;
       rr(ctx, -tw / 2, -90, tw, 180, 20); ctx.fillStyle = P.accent; ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 30; ctx.fill(); ctx.shadowBlur = 0;
       ctx.beginPath(); ctx.arc(-tw / 2 + 36, 0, 12, 0, 7); ctx.fillStyle = P.main; ctx.fill();
-      text(ctx, f.lines[0], 20, -f.size * .55, { size: f.size, w: D().font === 'bold' ? 400 : 700, serif: TF(), color: P.main, align: 'center', shadow: false }); ctx.restore(); }
+      text(ctx, countUp(f.lines[0], lt, .4), 20, -f.size * .55, { size: f.size, w: D().font === 'bold' ? 400 : 700, serif: TF(), color: P.main, align: 'center', shadow: false }); ctx.restore(); }
     chipRow(ctx, lt, 1, 70, 1430, 940, { align: 'center' });
     subText(ctx, p.priceNote, W / 2, 1530, an(lt, 1.3), { align: 'center', max: 32 });
     urgency(ctx, lt, 1.6, W - 70, 300, 'right'); soldStamp(ctx, lt, .9, 700); return;
+  }
+  if (L === 'glass') {
+    drawPhoto(ctx, s.photo, pr, 0); chrome(ctx); const a = an(lt, .1, .6), y = 1180 + (1 - a) * 140; glass(ctx, 50, y, W - 100, 460, s.photo, a);
+    label(ctx, T[state.lang].price, 104, y + 46, an(lt, .35), { size: 30 }); const ye = priceBlock(ctx, lt, 98, y + 92, 860, '#fff', { max: 124 });
+    subText(ctx, p.priceNote, 104, ye + 2, an(lt, .8), { max: 34, maxW: 860 }); chipRow(ctx, lt, 1, 104, y + 330, 880, { size: 30, bg: P.accent, fg: P.main, padX: 22 });
+    urgency(ctx, lt, 1.6, W - 70, 300, 'right'); soldStamp(ctx, lt, .9); return;
+  }
+  if (L === 'cinema') {
+    drawPhoto(ctx, s.photo, pr, 0); scrim(ctx, .46, .88); chrome(ctx); bars(ctx, 1);
+    label(ctx, T[state.lang].price, W / 2, 1200, an(lt, .3), { align: 'center', size: 30 }); const k = an(lt, .5, .8); [-1, 1].forEach(d => { if (k > 0) { ctx.fillStyle = P.accent; ctx.fillRect(W / 2 + d * 130 - (d < 0 ? 240 * k : 0), 1218, 240 * k, 2); } });
+    const ye = priceBlock(ctx, lt, W / 2, 1254, 940, '#fff', { max: 136, align: 'center' }); subText(ctx, p.priceNote, W / 2, ye + 6, an(lt, .8), { align: 'center', max: 34 });
+    subText(ctx, c.join('   ·   '), W / 2, ye + 80, an(lt, 1.1), { align: 'center', max: 38, color: P.accent, maxW: 960 });
+    urgency(ctx, lt, 1.6, W - 70, 320, 'right'); soldStamp(ctx, lt, .9); return;
   }
   // card
   drawPhoto(ctx, s.photo, pr, 0); bottomGrad(ctx); chrome(ctx);
@@ -685,16 +750,16 @@ function scenePrice(ctx, lt, s) {
   urgency(ctx, lt, 1.6, W - 70, 290, 'right'); soldStamp(ctx, lt, .9);
 }
 function scenePhoto(ctx, lt, s) {
-  const L = D().layout, ph = s.photo, P = PAL(), pr = lt / s.dur, has = ph.tag || ph.title || ph.sub;
+  const L = D().layout, ph = s.photo, P = PAL(), pr = lt / (s.dur + .7), has = ph.tag || ph.title || ph.sub;
   if (L === 'split') {
     mediaBox(ctx, ph, 0, 0, W, 1240, pr, s.alt); splitPanel(ctx, s.alt ? 1230 : 1150, s.alt ? 1150 : 1230); chrome(ctx); if (!has) return;
     let y = 1290; if (ph.tag) { label(ctx, ph.tag, 80, y, an(lt, .35), { size: 30 }); y += 56; }
-    y = title(ctx, ph.title, 74, y, an(lt, .5), { max: 88, min: 52, maxW: 920 }); subText(ctx, ph.sub, 80, y + 10, an(lt, .75), { maxW: 920 }); return;
+    y = title(ctx, ph.title, 74, y, an(lt, .5, .9), { max: 88, min: 52, maxW: 920 }); subText(ctx, ph.sub, 80, y + 10, an(lt, .75), { maxW: 920 }); return;
   }
   if (L === 'magazine') {
     drawPhoto(ctx, ph, pr, s.alt); const g = ctx.createLinearGradient(0, 0, 0, 900); g.addColorStop(0, rgba(P.main, .85)); g.addColorStop(1, rgba(P.main, 0)); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 900); chrome(ctx); if (!has) return;
     let y = 260; if (ph.tag) { label(ctx, ph.tag, W / 2, y, an(lt, .35), { align: 'center', size: 30 }); y += 56; }
-    y = title(ctx, ph.title, W / 2, y, an(lt, .5), { max: 100, min: 56, maxW: 920, align: 'center' }); rule(ctx, W / 2, y + 18, 120, an(lt, .65), true);
+    y = title(ctx, ph.title, W / 2, y, an(lt, .5, .9), { max: 100, min: 56, maxW: 920, align: 'center' }); rule(ctx, W / 2, y + 18, 120, an(lt, .65), true);
     subText(ctx, ph.sub, W / 2, y + 50, an(lt, .8), { align: 'center', maxW: 900 }); return;
   }
   if (L === 'bold') {
@@ -708,7 +773,7 @@ function scenePhoto(ctx, lt, s) {
   if (L === 'minimal') {
     drawPhoto(ctx, ph, pr, s.alt); const g = ctx.createLinearGradient(0, H * .52, 0, H * .86); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.8)'); ctx.fillStyle = g; ctx.fillRect(0, H * .52, W, H * .48); chrome(ctx); if (!has) return;
     let y = 1440; if (ph.tag) { label(ctx, ph.tag, 80, y, an(lt, .35), { size: 26 }); y += 48; }
-    y = title(ctx, ph.title, 78, y, an(lt, .5), { max: 72, min: 44, maxW: 900 }); subText(ctx, ph.sub, 80, y + 6, an(lt, .75), { max: 32, maxW: 900 }); return;
+    y = title(ctx, ph.title, 78, y, an(lt, .5, .9), { max: 72, min: 44, maxW: 900 }); subText(ctx, ph.sub, 80, y + 6, an(lt, .75), { max: 32, maxW: 900 }); return;
   }
   if (L === 'frame') {
     patternBg(ctx); chrome(ctx);
@@ -716,19 +781,40 @@ function scenePhoto(ctx, lt, s) {
     if (ph.tag) label(ctx, ph.tag, W / 2, 1420, an(lt, .45), { align: 'center' });
     subText(ctx, ph.sub, W / 2, 1480, an(lt, .7), { align: 'center', maxW: 920 }); return;
   }
+  if (L === 'glass') {
+    drawPhoto(ctx, ph, pr, s.alt); chrome(ctx); if (!has) return;
+    const f = ph.title ? fit(ctx, UP(ph.title), D().font === 'bold' ? 400 : 700, TS(80), TS(46), 860, 2, TF()) : { lines: [], size: 0 }, h = 84 + (ph.tag ? 54 : 0) + f.lines.length * f.size * 1.18 + (ph.sub ? 66 : 0), a = an(lt, .15, .6); let y = 1640 - h + (1 - a) * 120;
+    glass(ctx, 50, y, W - 100, h, ph, a); y += 40; if (ph.tag) { label(ctx, ph.tag, 104, y, an(lt, .35), { size: 28 }); y += 54; }
+    if (ph.title) y = title(ctx, ph.title, 98, y, an(lt, .4, .9), { max: 80, min: 46, maxW: 860 }); subText(ctx, ph.sub, 104, y + 8, an(lt, .75), { max: 34, maxW: 860 }); return;
+  }
+  if (L === 'cinema') {
+    drawPhoto(ctx, ph, pr, s.alt); scrim(ctx, .52, .85); chrome(ctx); bars(ctx, 1); if (!has) return;
+    let y = 1330; if (ph.tag) { label(ctx, ph.tag, W / 2, y, an(lt, .3), { align: 'center', size: 28 }); y += 52; }
+    if (ph.title) y = title(ctx, ph.title, W / 2, y, an(lt, .4, .9), { max: 88, min: 50, maxW: 920, align: 'center' }); subText(ctx, ph.sub, W / 2, y + 12, an(lt, .75), { align: 'center', max: 36, maxW: 920 }); return;
+  }
   // card
   drawPhoto(ctx, ph, pr, s.alt); bottomGrad(ctx); chrome(ctx); if (!has) return;
   let y = 1330; rule(ctx, 72, y, 90, an(lt, .3));
   if (ph.tag) { label(ctx, ph.tag, 72, y + 30, an(lt, .35)); y += 74; } else y += 34;
-  y = title(ctx, ph.title, 66, y, an(lt, .5)); subText(ctx, ph.sub, 72, y + 14, an(lt, .75));
+  y = title(ctx, ph.title, 66, y, an(lt, .4, .9)); subText(ctx, ph.sub, 72, y + 14, an(lt, .75));
 }
 function sceneFeatures(ctx, lt, s) {
   const L = D().layout, P = PAL(), ph = state.photos[state.photos.length - 1], F = feats(), Lg = T[state.lang];
+  if (L === 'glass') {
+    drawPhoto(ctx, ph, lt / (s.dur + .7), 1); ctx.fillStyle = rgba(P.main, .25); ctx.fillRect(0, 0, W, H); chrome(ctx); const n = F.length, gap = 122, h = 260 + n * gap, a = an(lt, .05, .7), y = Math.max(330, 1000 - h / 2) + (1 - a) * 140; glass(ctx, 60, y, W - 120, h, ph, a);
+    label(ctx, Lg.why, 116, y + 50, an(lt, .2), { size: 28 }); title(ctx, Lg.hl, 110, y + 96, an(lt, .3, .9), { max: 84, min: 50, maxW: 840, lines: 1 });
+    F.forEach((t, i) => { const fa = an(lt, .55 + i * .2, .45); pill(ctx, t, 116 + (1 - fa) * -60, y + 224 + i * gap, { size: 42, w: 500, bg: 'rgba(255,255,255,.16)', fg: '#fff', icon: 'tick', iconCol: P.accent, tickCol: P.main, padX: 26, padY: 16, radius: 22, alpha: fa, maxW: 840 }); }); return;
+  }
+  if (L === 'cinema') {
+    drawPhoto(ctx, ph, lt / (s.dur + .7), 1); ctx.fillStyle = rgba(P.main, .72); ctx.fillRect(0, 0, W, H); chrome(ctx); bars(ctx, 1);
+    label(ctx, Lg.why, W / 2, 400, an(lt, .15), { align: 'center', size: 30 }); const ye = title(ctx, Lg.hl, W / 2, 452, an(lt, .3, .9), { max: 92, min: 54, maxW: 920, align: 'center' }), gap = Math.min(160, (1580 - ye) / Math.max(F.length, 1));
+    F.forEach((t, i) => { const a = an(lt, .55 + i * .22, .5), y = ye + 60 + i * gap; const f = fit(ctx, t, 500, 48, 30, 880, 1); text(ctx, f.lines[0], W / 2, y + (1 - a) * 26, { size: f.size, w: 500, align: 'center', alpha: a }); if (i < F.length - 1) rule(ctx, W / 2, y + gap - 34, 60, a, true); }); return;
+  }
   if (L === 'magazine' || L === 'minimal') {
     blurBg(ctx, ph, L === 'minimal' ? .72 : .86); chrome(ctx); if (L === 'magazine') frameLines(ctx);
     const cx = L === 'magazine' ? W / 2 : 90, al = L === 'magazine' ? 'center' : 'left';
     label(ctx, Lg.why, cx, 430, an(lt, .15), { align: al, size: 30 });
-    const ye = title(ctx, Lg.hl, cx, 480, an(lt, .3), { max: 88, min: 56, maxW: 900, align: al });
+    const ye = title(ctx, Lg.hl, cx, 480, an(lt, .3, .9), { max: 88, min: 56, maxW: 900, align: al });
     const gap = Math.min(150, (1640 - ye - 60) / Math.max(F.length, 1));
     F.forEach((t, i) => { const a = an(lt, .55 + i * .2, .45), y = ye + 70 + i * gap;
       if (L === 'magazine') { text(ctx, String(i + 1).padStart(2, '0'), 140, y + (1 - a) * 20, { size: 46, w: 700, color: P.accent, alpha: a, serif: TF() }); text(ctx, t, 250, y + 4 + (1 - a) * 20, { size: 44, w: 500, alpha: a }); }
@@ -739,17 +825,17 @@ function sceneFeatures(ctx, lt, s) {
   if (L === 'bold') {
     ctx.fillStyle = P.accent; ctx.fillRect(0, 0, W, H); chrome(ctx);
     label(ctx, Lg.why, 70, 420, an(lt, .15), { color: rgba(P.main, .75), shadow: false, size: 30 });
-    const ye = title(ctx, Lg.hl, 66, 470, an(lt, .3), { max: 120, min: 60, maxW: 940, color: P.main, shadow: false });
+    const ye = title(ctx, Lg.hl, 66, 470, an(lt, .3, .9), { max: 120, min: 60, maxW: 940, color: P.main, shadow: false });
     const gap = Math.min(140, (1640 - ye - 60) / Math.max(F.length, 1));
     F.forEach((t, i) => { const fa = an(lt, .55 + i * .2, .45); pill(ctx, t, 70 + (1 - fa) * -120, ye + 60 + i * gap, { size: 44, w: 600, bg: P.main, fg: '#fff', icon: 'tick', iconCol: P.accent, tickCol: P.main, padX: 28, padY: 18, radius: 10, alpha: fa, maxW: 940 }); });
     return;
   }
-  if (L === 'split') { mediaBox(ctx, ph, 0, 0, W, 760, Math.min(1, lt / s.dur), 1); splitPanel(ctx, 660, 740); chrome(ctx); }
+  if (L === 'split') { mediaBox(ctx, ph, 0, 0, W, 760, lt / (s.dur + .7), 1); splitPanel(ctx, 660, 740); chrome(ctx); }
   else if (L === 'frame') { patternBg(ctx); chrome(ctx); }
   else { blurBg(ctx, ph, .8); chrome(ctx); }
   const top = L === 'split' ? 780 : 470;
   rule(ctx, 90, top, 90, an(lt, .1)); label(ctx, Lg.why, 90, top + 30, an(lt, .15), { size: 34 });
-  const ye = title(ctx, Lg.hl, 84, top + 78, an(lt, .3), { max: 88, min: 56, maxW: 900 });
+  const ye = title(ctx, Lg.hl, 84, top + 78, an(lt, .3, .9), { max: 88, min: 56, maxW: 900 });
   const gap = Math.min(132, (1640 - ye - 60) / Math.max(F.length, 1));
   F.forEach((t, i) => { const fa = an(lt, .55 + i * .2, .45); pill(ctx, t, 90 + (1 - fa) * -60, ye + 50 + i * gap, { size: 44, w: 500, bg: L === 'frame' ? '#FBFAF6' : 'rgba(255,255,255,.12)', fg: L === 'frame' ? P.main : '#fff', icon: 'tick', iconCol: P.accent, tickCol: P.main, padX: 28, padY: 18, radius: TF() === true ? 6 : 22, alpha: fa, maxW: 900 }); });
 }
@@ -758,12 +844,16 @@ function sceneOutro(ctx, lt, s) {
   const ink = acc ? P.main : '#fff', lab = acc ? rgba(P.main, .75) : P.accent, sh = !acc;
   if (acc) { ctx.fillStyle = P.accent; ctx.fillRect(0, 0, W, H); }
   else if (L === 'minimal') blurBg(ctx, ph, .82);
+  else if (L === 'glass' || L === 'cinema') { blurBg(ctx, ph, L === 'glass' ? .55 : .8); if (L === 'glass') glass(ctx, 50, 370, W - 100, 1200, ph, an(lt, 0, .6)); }
   else if (L === 'frame' || L === 'split') patternBg(ctx);
   else { ctx.fillStyle = P.main; ctx.fillRect(0, 0, W, H); const g = ctx.createRadialGradient(W / 2, 820, 50, W / 2, 820, 820); g.addColorStop(0, mix(P.main, '#ffffff', .2)); g.addColorStop(1, rgba(P.main, 0)); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+  if (!acc) ambient(ctx);
   if (L === 'magazine') frameLines(ctx);
-  let a = an(lt, .1); title(ctx, Lg.cta, W / 2, 440, a, { max: 60, min: 36, maxW: 940, align: 'center', color: ink, shadow: sh, dy: 40 });
+  if (L === 'cinema') bars(ctx, 1);
+  let a = an(lt, .1, .9); title(ctx, Lg.cta, W / 2, 440, a, { max: 60, min: 36, maxW: 940, align: 'center', color: ink, shadow: sh, dy: 40 });
   if (acc) { ctx.save(); ctx.fillStyle = P.main; const ww = 120 * an(lt, .25); rr(ctx, W / 2 - ww / 2, 610, ww, 8, 4); ctx.fill(); ctx.restore(); } else rule(ctx, W / 2, 610, 120, an(lt, .25), true);
   a = an(lt, .3); text(ctx, Lg.call, W / 2, 652 + (1 - a) * 30, { size: 32, color: lab, spacing: 8, align: 'center', alpha: a, shadow: sh });
+  a = clamp((lt - 1.2) / .3); if (a > 0) { const q = (lt * .9) % 1; ctx.save(); ctx.strokeStyle = acc ? P.main : P.accent; ctx.lineWidth = 5; for (const o of [q, (q + .5) % 1]) { ctx.globalAlpha = a * (1 - o) * .5; rr(ctx, 80 - o * 44, 694 - o * 3, W - 160 + o * 88, 114 + o * 20, 44 + o * 8); ctx.stroke(); } ctx.restore(); }   // pulse around the phone number
   a = an(lt, .45); const pf = fit(ctx, b.phone || '—', 700, TS(120), 60, 980, 1, TF() === 'display' ? 'display' : false);
   text(ctx, pf.lines[0], W / 2, 700 + (TS(120) - pf.size) / 2 + (1 - a) * 60, { size: pf.size, align: 'center', alpha: a, color: ink, shadow: sh, serif: TF() === 'display' ? 'display' : false, w: TF() === 'display' ? 400 : 700 });
   a = an(lt, .9);
@@ -777,6 +867,24 @@ function sceneOutro(ctx, lt, s) {
   a = an(lt, 1.2); const tf = fit(ctx, b.tagline, 400, 36, 26, 940, 2); lines(ctx, tf.lines, W / 2, ye + 16, tf.size, { w: 400, align: 'center', color: acc ? rgba(P.main, .75) : 'rgba(255,255,255,.78)', alpha: a, shadow: false });
   a = an(lt, 1.4); text(ctx, b.credit, W / 2, 1630, { size: 26, w: 400, align: 'center', color: acc ? rgba(P.main, .55) : 'rgba(255,255,255,.5)', alpha: a, shadow: false });
 }
+/* building blocks for Glass and Cinema */
+function glass(ctx, x, y, w, h, ph, a) {
+  if (a <= 0) return; const P = PAL(); ctx.save(); ctx.globalAlpha *= a;
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 60; ctx.shadowOffsetY = 20; rr(ctx, x, y, w, h, 46); ctx.fillStyle = P.main; ctx.fill(); ctx.restore();
+  ctx.save(); rr(ctx, x, y, w, h, 46); ctx.clip(); if (ph) coverDraw(ctx, ph.blur, ph.blur.width, ph.blur.height, 1.15); ctx.fillStyle = rgba(P.main, .56); ctx.fillRect(x, y, w, h);
+  const g = ctx.createLinearGradient(x, y, x + w * .7, y + h); g.addColorStop(0, 'rgba(255,255,255,.24)'); g.addColorStop(.45, 'rgba(255,255,255,.03)'); g.addColorStop(1, 'rgba(255,255,255,.08)'); ctx.fillStyle = g; ctx.fillRect(x, y, w, h); ctx.restore();
+  rr(ctx, x + 1.5, y + 1.5, w - 3, h - 3, 45); ctx.strokeStyle = 'rgba(255,255,255,.42)'; ctx.lineWidth = 3; ctx.stroke(); ctx.restore();
+}
+function scrim(ctx, from, a) { const g = ctx.createLinearGradient(0, H * from, 0, H * .8); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.5, `rgba(0,0,0,${a * .75})`); g.addColorStop(1, `rgba(0,0,0,${a})`); ctx.fillStyle = g; ctx.fillRect(0, H * from, W, H * (1 - from)); }
+function bars(ctx, k) { const h = 220 * k; ctx.save(); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, h); ctx.fillRect(0, H - h, W, h); ctx.fillStyle = PAL().accent; ctx.fillRect(0, h, W * k, 3); ctx.fillRect(W * (1 - k), H - h - 3, W * k, 3); ctx.restore(); brandTag(ctx, 60, 112); }
+/* fast opening */
+function sceneHook(ctx, lt, s) {
+  const i = clamp(Math.floor(lt / s.cut), 0, s.cuts - 1), q = lt / s.cut - i, ph = s.imgs[i], k = 1.22 - .2 * ease(q * 1.3), P = PAL();
+  ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(k, k); ctx.translate(-W / 2, -H / 2); drawPhoto(ctx, ph, .3 + q * .25, i % 2); ctx.restore();
+  ctx.fillStyle = 'rgba(0,0,0,.34)'; ctx.fillRect(0, 0, W, H); ambient(ctx);
+  const tx = s.txt[i % Math.max(1, s.txt.length)]; if (tx) { const f = fit(ctx, UP(tx), D().font === 'bold' ? 400 : 700, TS(150), TS(64), 940, 3, TF()), e = .75 + .25 * easeBack(q * 2.6), lh = f.size * 1.16, w = Math.min(1, q * 7); ctx.save(); ctx.globalAlpha = w; ctx.translate(W / 2, 900); ctx.scale(e, e); lines(ctx, f.lines, 0, -f.lines.length * lh / 2, f.size, { align: 'center', serif: TF(), w: D().font === 'bold' ? 400 : 700, color: i === s.cuts - 1 ? P.accent : '#fff' }); ctx.restore(); }
+  const fl = Math.max(0, 1 - q * 5) * (i ? .5 : 0); if (fl > 0) { ctx.fillStyle = `rgba(255,255,255,${fl})`; ctx.fillRect(0, 0, W, H); }
+}
 /* thumbnail / cover image = finished intro + price sticker */
 function sceneThumb(ctx, lt, s) {
   _noUrg = true; try { sceneIntro(ctx, 9, s, true); } finally { _noUrg = false; }
@@ -788,34 +896,21 @@ function sceneThumb(ctx, lt, s) {
   urgency(ctx, 9, 0, W - 70, 236 + f.size * 1.25 + 120, 'right');
   if (/\bsold\b/i.test(p.badge || '')) soldStamp(ctx, 9, 0);
 }
-const RENDER = { thumb: sceneThumb, intro: sceneIntro, price: scenePrice, photo: scenePhoto, features: sceneFeatures, outro: sceneOutro };
+const RENDER = { thumb: sceneThumb, hook: sceneHook, intro: sceneIntro, price: scenePrice, photo: scenePhoto, features: sceneFeatures, outro: sceneOutro };
 function renderScene(ctx, s, lt, t) {
-  ctx.save(); ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H);
+  ctx.save(); ctx.globalAlpha = 1; ctx.imageSmoothingQuality = 'high'; _T = t; ctx.clearRect(0, 0, W, H);
   RENDER[s.type](ctx, lt, s);
-  if (TH().frame && s.type !== 'thumb') frameLines(ctx);
-  if (state.subs && _TL && s.type !== 'thumb') { const sp = _TL.scenes.find(x => x.vEnd && t >= x.vStart - .2 && t <= x.vEnd + .3); subtitle(ctx, sp ? state.lines[sp.key] : (lt > .3 ? state.lines[s.key] : '')); }
+  if (TH().frame && s.type !== 'thumb' && s.type !== 'hook') frameLines(ctx);
+  if (state.subs && _TL && s.type !== 'thumb') { const sp = _TL.scenes.find(x => x.vEnd && t >= x.vStart - .2 && t <= x.vEnd + .3); sp ? subtitle(ctx, state.lines[sp.key], (t - sp.vStart) / sp.vdur) : subtitle(ctx, lt > .3 && !state.voices[s.key] ? state.lines[s.key] : '', (lt - .3) / Math.max(.5, s.dur - .8)); }
   ctx.restore();
 }
 let _TL = null;
-let _oc = null;
-const XF = () => TH().trans === 'fade' ? .4 : .45;
 function sceneAt(TL, t) { const sc = TL.scenes; let i = sc.findIndex(s => t >= s.start && t < s.start + s.dur); return i < 0 ? sc.length - 1 : i; }
 function drawFrame(ctx, t, TL) {
   _TL = TL;
-  const sc = TL.scenes, i = sceneAt(TL, t), s = sc[i], lt = t - s.start, xf = XF();
-  if (i > 0 && lt < xf) {
-    const pv = sc[i - 1], e = ease(lt / xf), tr = TH().trans;
-    if (!_oc) { _oc = document.createElement('canvas'); _oc.width = W; _oc.height = H; }
-    const o = _oc.getContext('2d'); renderScene(o, pv, t - pv.start, t);
-    ctx.save(); ctx.clearRect(0, 0, W, H);
-    if (tr === 'slide') { ctx.drawImage(_oc, -W * .35 * e, 0); ctx.fillStyle = `rgba(0,0,0,${.35 * e})`; ctx.fillRect(0, 0, W, H); }
-    else ctx.drawImage(_oc, 0, 0);
-    renderScene(o, s, lt, t);
-    if (tr === 'slide') { ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 40; ctx.drawImage(_oc, W * (1 - e), 0); }
-    else if (tr === 'zoom') { const k = 1.12 - .12 * e; ctx.globalAlpha = e; ctx.translate(W / 2, H / 2); ctx.scale(k, k); ctx.drawImage(_oc, -W / 2, -H / 2); }
-    else { ctx.globalAlpha = e; ctx.drawImage(_oc, 0, 0); }
-    ctx.restore();
-  } else renderScene(ctx, s, lt, t);
+  const sc = TL.scenes, i = sceneAt(TL, t), s = sc[i], lt = t - s.start, xf = XF(TL, i);
+  if (i > 0 && lt < xf) { const pv = sc[i - 1]; drawTransition(ctx, transOf(i, TL), lt / xf, o => renderScene(o, pv, t - pv.start, t), o => renderScene(o, s, lt, t), i); }
+  else renderScene(ctx, s, lt, t);
   if (TH().grain) grain(ctx, t);
 }
 
@@ -824,7 +919,7 @@ function videoTarget(s, lt) { const ph = s.photo; const speed = Math.min(1, ph.t
 function visibleVideoScenes(TL, t) {
   const sc = TL.scenes, i = sceneAt(TL, t), out = [], s = sc[i];
   if (s.photo && s.photo.kind === 'video') out.push([s, t - s.start]);
-  if (i > 0 && t - s.start < XF()) { const p = sc[i - 1]; if (p.photo && p.photo.kind === 'video' && p.photo !== s.photo) out.push([p, t - p.start]); }
+  if (i > 0 && t - s.start < XF(TL, i)) { const p = sc[i - 1]; if (p.photo && p.photo.kind === 'video' && p.photo !== s.photo) out.push([p, t - p.start]); }
   return out;
 }
 function seek(el, tt) { return new Promise(res => { if (Math.abs(el.currentTime - tt) < .001 && el.readyState >= 2) return res(); const to = setTimeout(res, 3000); el.addEventListener('seeked', () => { clearTimeout(to); res(); }, { once: true }); el.currentTime = tt; }); }
@@ -842,9 +937,19 @@ function refresh(rebuildVoice) {
   if (!playing) drawPreview();
 }
 function drawPreview() { nudgeVideos(TLc, ptime); drawFrame(pctx, ptime, TLc); $('#scrub').value = Math.round(ptime / TLc.total * 1000); $('#tlbl').textContent = ptime.toFixed(1) + 's'; }
-function loop(ts) { if (!playing) return; ptime += (ts - plast) / 1000; plast = ts; if (ptime >= TLc.total) { ptime = 0; playing = false; $('#playBtn').textContent = '▶'; } drawPreview(); if (playing) requestAnimationFrame(loop); }
-$('#playBtn').onclick = () => { playing = !playing; $('#playBtn').textContent = playing ? '❚❚' : '▶'; if (playing) { plast = performance.now(); requestAnimationFrame(loop); } };
-$('#scrub').oninput = e => { ptime = e.target.value / 1000 * TLc.total; drawPreview(); };
+function loop(ts) { if (!playing) return; ptime += Math.max(0, ts - plast) / 1000; plast = ts; if (ptime >= TLc.total) { ptime = 0; stopPlay(); } drawPreview(); if (playing) requestAnimationFrame(loop); }
+let pSrc = null, pBusy = false;
+function stopPlay() { playing = false; $('#playBtn').textContent = '▶'; if (pSrc) { try { pSrc.stop(); } catch (e) { } pSrc = null; } }
+$('#playBtn').onclick = async () => {
+  if (pBusy) return; if (playing) { stopPlay(); return; }
+  let buf = null;
+  if ($('#pvSound').checked) { pBusy = true; $('#playBtn').textContent = '…'; const ac = AC(); try { if (ac.state === 'suspended') await ac.resume(); await sleep(20); buf = await buildAudio(TLc); } catch (e) { console.warn(e); } pBusy = false; }
+  if (exporting) { $('#playBtn').textContent = '▶'; return; }
+  playing = true; $('#playBtn').textContent = '❚❚'; if (ptime >= TLc.total - .05) ptime = 0;
+  if (buf) { pSrc = AC().createBufferSource(); pSrc.buffer = buf; pSrc.connect(AC().destination); pSrc.start(0, ptime); }
+  plast = performance.now(); requestAnimationFrame(loop);
+};
+$('#scrub').oninput = e => { if (playing) stopPlay(); ptime = e.target.value / 1000 * TLc.total; drawPreview(); };
 let exporting = false;
 
 /* ======================= FORM ======================= */
@@ -887,19 +992,40 @@ const pick = (arr, not) => { const a = arr.filter(x => x !== not); return a[Math
 function shuffleDesign(silent) {
   const d = state.design, layout = pick(Object.keys(LAYOUTS), d.layout), pals = palsAllowed();
   const palette = pals.length > 1 ? pick(pals, d.palette) : pals[0];
-  const pref = { magazine: 'elegant', bold: 'bold', minimal: 'modern', frame: 'elegant', split: 'modern', card: 'modern' }[layout];
+  const pref = { magazine: 'elegant', bold: 'bold', minimal: 'modern', frame: 'elegant', split: 'modern', card: 'modern', glass: 'modern', cinema: 'elegant' }[layout];
   const font = Math.random() < .65 ? pref : pick(Object.keys(FONTS), pref);
+  state.fx.seed = 1 + Math.floor(Math.random() * 9999); saveFx();
   setDesign({ layout, palette, font, grain: font === 'elegant' && Math.random() < .5 });
   if (!silent) toast(`🎲 ${LAYOUTS[layout].name} · ${PALETTES[palette].name} · ${FONTS[font].name}`);
 }
 $('#shuffleBtn').onclick = () => shuffleDesign();
+/* effects panel */
+const FKEY = () => 'reelFx_' + (state.client ? state.client.id : 'x');
+function saveFx() { LS.set(FKEY(), JSON.stringify({ ...state.fx, mood: state.music.mood })); }
+function loadFx() { try { const f = JSON.parse(LS.get(FKEY(), 'null')); if (!f) return; for (const k of Object.keys(FX_OPT)) if (f[k] in FX_OPT[k]) state.fx[k] = f[k]; for (const k of ['hook', 'sfx', 'beat', 'countUp', 'enhance']) if (typeof f[k] === 'boolean') state.fx[k] = f[k]; if (f.style === 'custom' || FX_STYLES[f.style]) state.fx.style = f.style; if (QUALITY[f.quality]) state.fx.quality = f.quality; if (['words', 'classic'].includes(f.cap)) state.fx.cap = f.cap; state.fx.seed = +f.seed || 1; if (MOODS[f.mood]) state.music.mood = f.mood; } catch (e) { } }
+function renderFx() {
+  const f = state.fx;
+  $('#fxBox').innerHTML = Object.entries(FX_STYLES).map(([k, s]) => `<button class="fxs ${k === f.style ? 'on' : ''}" data-s="${k}"><span>${s.icon}</span><b>${s.name}</b><small>${s.note}</small></button>`).join('');
+  document.querySelectorAll('[data-fx]').forEach(el => { const k = el.dataset.fx; if (el.type === 'checkbox') { el.checked = !!f[k]; return; } const O = FX_OPT[k] || (k === 'quality' ? Object.fromEntries(Object.entries(QUALITY).map(([a, b]) => [a, b.name])) : null); if (O && !el.options.length) el.innerHTML = Object.entries(O).map(([v, n]) => `<option value="${v}">${n}</option>`).join(''); el.value = f[k]; });
+  const q = QUALITY[f.quality]; $('#fmtLbl').textContent = `1080×1920 · MP4 · ${q.fps} fps`;
+  $('#moodSel').innerHTML = `<option value="auto">Match the effects style</option>` + Object.entries(MOODS).map(([k, m]) => `<option value="${k}">${m.name}</option>`).join(''); $('#moodSel').value = state.music.mood;
+}
+let _bakeT = null, _bakeKey = '';
+function setFx(patch, own) {
+  const b4 = state.fx.look + state.fx.enhance; Object.assign(state.fx, patch); if (own) state.fx.style = 'custom'; saveFx(); renderFx();
+  clearTimeout(_bakeT); if (b4 !== state.fx.look + state.fx.enhance) _bakeT = setTimeout(async () => { for (const p of state.photos) { bakePhoto(p); await sleep(0); } renderStyles(); refresh(); }, 30);
+  refresh();
+}
+$('#fxBox').onclick = e => { const b = e.target.closest('[data-s]'); if (b) setFx(fxFrom(b.dataset.s)); };
+document.querySelectorAll('[data-fx]').forEach(el => el.onchange = () => { const k = el.dataset.fx; setFx({ [k]: el.type === 'checkbox' ? el.checked : el.value }, !['quality', 'cap', 'enhance'].includes(k)); });
+$('#moodSel').onchange = e => { state.music.mood = e.target.value; saveFx(); refresh(); };
 /* thumbnail / cover image */
 function renderThumbCanvas() { const c = document.createElement('canvas'); c.width = W; c.height = H; const ctx = c.getContext('2d'); _TL = timeline(); renderScene(ctx, { key: 'thumb', type: 'thumb', dur: 1 }, .5, 0); if (TH().grain) grain(ctx, 0); return c; }
 $('#thumbBtn').onclick = async () => {
   if (!state.photos.length) { toast('Add a cover photo first.'); return; }
   const cv0 = state.photos[0]; if (cv0 && cv0.kind === 'video') await seek(cv0.el, cv0.trimStart + Math.min(.5, cv0.trimLen / 2)); const c = renderThumbCanvas();
   c.toBlob(bl => { const u = URL.createObjectURL(bl), name = ((state.brand.name || 'reel') + '-' + (state.prop.title || '') + '-cover').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70) + '.jpg';
-    $('#thumbImg').src = u; $('#thumbRes').style.display = 'flex'; $('#thumbDl').href = u; $('#thumbDl').download = name; window.__thumb = bl; }, 'image/jpeg', .92);
+    $('#thumbImg').src = u; $('#thumbRes').style.display = 'flex'; $('#thumbDl').href = u; $('#thumbDl').download = name; window.__thumb = bl; }, 'image/jpeg', .95);
 };
 function loadImg(src) { return new Promise((r, j) => { const i = new Image(); i.onload = () => r(i); i.onerror = j; i.src = src; }); }
 
@@ -916,9 +1042,9 @@ function makeBlur(src, w, h) {
 }
 function thumbOf(src, w, h) { const k = Math.min(1, 240 / Math.max(w, h)), c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k); c.getContext('2d').drawImage(src, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', .7); }
 async function makePhoto(src, meta = {}) {
-  const img = await loadImg(src); const k = Math.min(1, 2160 / Math.max(img.naturalWidth, img.naturalHeight));
-  const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-  return { id: photoSeq++, kind: 'image', src: c, w: c.width, h: c.height, blur: makeBlur(c, c.width, c.height), thumb: thumbOf(c, c.width, c.height), tag: meta.tag || '', title: meta.title || '', sub: meta.sub || '', mode: 'auto' };
+  const img = await loadImg(src), k = Math.min(1, 2880 / Math.max(img.naturalWidth, img.naturalHeight));
+  const ph = { id: photoSeq++, kind: 'image', img, w: Math.round(img.naturalWidth * k), h: Math.round(img.naturalHeight * k), move: 'auto', tag: meta.tag || '', title: meta.title || '', sub: meta.sub || '', mode: 'auto' };
+  bakePhoto(ph); ph.thumb = thumbOf(ph.src, ph.w, ph.h); return ph;
 }
 async function makeVideo(file) {
   const el = document.createElement('video'); el.muted = true; el.playsInline = true; el.preload = 'auto'; el.crossOrigin = 'anonymous'; el.src = URL.createObjectURL(file);
@@ -939,7 +1065,8 @@ function renderPhotos() {
     d.innerHTML = `<div class="th"><img src="${p.thumb}">${v ? `<span class="vb">▶ ${p.dur.toFixed(1)}s</span>` : ''}</div><div>${i === 0 ? '<span class="badge">COVER · shown with price</span>' : ''}<div class="f">
       ${i === 0 ? '' : `<input type="text" data-f="tag" placeholder="Small label (e.g. LIVING AREA)"><input type="text" data-f="title" placeholder="Title (e.g. Spacious Hall)"><input class="full" type="text" data-f="sub" placeholder="Details (e.g. Big windows · Wood-panel TV wall)">`}
       ${v ? `<label>Start at (sec)<input type="number" data-f="trimStart" min="0" step="0.5"></label><label>Use length (sec)<input type="number" data-f="trimLen" min="1" step="0.5"></label>` : ''}
-      <select data-f="mode" class="${v || i === 0 ? 'full' : ''}"><option value="auto">Auto fit</option><option value="fill">Fill screen (crop)</option><option value="fit">Show full ${v ? 'video' : 'photo'}</option></select></div></div>
+      ${v ? '' : `<select data-f="move">${Object.entries(MOVES).map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select>`}
+      <select data-f="mode" class="${v ? 'full' : ''}"><option value="auto">Auto fit</option><option value="fill">Fill screen (crop)</option><option value="fit">Show full ${v ? 'video' : 'photo'}</option></select></div></div>
       <div class="tools"><button class="btn ghost icon" data-a="up" title="Move up">↑</button><button class="btn ghost icon" data-a="down" title="Move down">↓</button><button class="btn ghost icon" data-a="del" title="Remove">✕</button></div>`;
     d.querySelectorAll('[data-f]').forEach(inp => {
       inp.value = p[inp.dataset.f];
@@ -947,7 +1074,7 @@ function renderPhotos() {
         let val = inp.value;
         if (inp.dataset.f === 'trimStart') { val = clamp(Number(val) || 0, 0, Math.max(0, p.dur - 1)); p.trimLen = Math.min(p.trimLen, p.dur - val); }
         if (inp.dataset.f === 'trimLen') val = clamp(Number(val) || 1, 1, Math.max(1, p.dur - p.trimStart));
-        p[inp.dataset.f] = val; refresh(inp.dataset.f !== 'mode');
+        p[inp.dataset.f] = val; refresh(!['mode', 'move'].includes(inp.dataset.f));
       });
     });
     d.querySelector('[data-a=up]').onclick = () => { if (i > 0) { [state.photos[i - 1], state.photos[i]] = [state.photos[i], state.photos[i - 1]]; renderPhotos(); } };
@@ -1045,69 +1172,18 @@ async function genAI() {
 /* music */
 document.querySelectorAll('#musicTabs button').forEach(b => b.onclick = () => {
   state.music.mode = b.dataset.m; document.querySelectorAll('#musicTabs button').forEach(x => x.classList.toggle('on', x === b));
-  $('#musicUp').style.display = b.dataset.m === 'upload' ? 'flex' : 'none';
+  $('#musicUp').style.display = b.dataset.m === 'upload' ? 'flex' : 'none'; $('#moodRow').style.display = b.dataset.m === 'builtin' ? '' : 'none'; refresh();
 });
 $('#musicBtn').onclick = () => $('#musicFile').click();
 $('#musicFile').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { state.music.buffer = await AC().decodeAudioData(await f.arrayBuffer()); $('#musicName').textContent = f.name; } catch (x) { toast('Could not read this audio file.'); } };
 $('#musicVol').oninput = e => { state.music.vol = e.target.value / 100; $('#musicVolV').textContent = e.target.value + '%'; };
 
-/* ======================= AUDIO ======================= */
-const SR = 48000;
-function synthMusic(dur, dropAt, style) {
-  const n = Math.ceil(dur * SR), L = new Float32Array(n), R = new Float32Array(n), out = new Float32Array(n);
-  const bpm = style === 'luxury' ? 84 : style === 'bright' ? 112 : 100, beat = 60 / bpm, bar = beat * 4, n2f = m => 440 * Math.pow(2, (m - 69) / 12);
-  const chords = [[48, 55, 59, 64], [45, 52, 55, 60], [41, 48, 52, 57], [43, 50, 55, 59]];
-  for (let i = 0; i * bar < dur; i++) {
-    const s0 = Math.floor(i * bar * SR), len = Math.floor((bar + .3) * SR), ch = chords[i % 4];
-    for (const nn of ch) for (const det of [-.12, .12]) {
-      const f = n2f(nn + 12) * Math.pow(2, det / 12), w = 2 * Math.PI * f / SR;
-      for (let k = 0; k < len && s0 + k < n; k++) { const x = k / SR, e = Math.min(x / .6, 1) * clamp((bar + .3 - x) / .6); out[s0 + k] += .035 * e * (Math.sin(w * k) + .3 * Math.sin(2 * w * k)); }
-    }
-  }
-  const arp = [0, 1, 2, 3, 2, 1, 3, 2];
-  for (let i = 0; i * beat / 2 < dur - 1.2; i++) {
-    const t0 = i * beat / 2; if (t0 < bar * .5) continue;
-    const f = n2f(chords[Math.floor(t0 / bar) % 4][arp[i % 8]] + 24), w = 2 * Math.PI * f / SR, s0 = Math.floor(t0 * SR);
-    for (let k = 0; k < SR * .6 && s0 + k < n; k++) { const x = k / SR; out[s0 + k] += .06 * Math.exp(-x * 7) * (Math.sin(w * k) + .4 * Math.sin(2 * w * k) * Math.exp(-x * 12)); }
-  }
-  for (let i = 0; i * beat < dur - 1.5; i++) {
-    const t0 = i * beat; if (t0 < dropAt) continue; const s0 = Math.floor(t0 * SR);
-    if (i % 2 === 0) { let ph = 0; for (let k = 0; k < SR * .35 && s0 + k < n; k++) { const x = k / SR; ph += 2 * Math.PI * (50 + 90 * Math.exp(-x * 30)) / SR; out[s0 + k] += .42 * Math.exp(-x * 9) * Math.sin(ph); } }
-    else for (let k = 0; k < SR * .35 && s0 + k < n; k++) out[s0 + k] += .1 * Math.exp(-k / SR * 22) * (Math.random() * 2 - 1);
-    const h0 = Math.floor((t0 + beat / 2) * SR); for (let k = 0; k < SR * .05 && h0 + k < n; k++) out[h0 + k] += .03 * Math.exp(-k / SR * 60) * (Math.random() * 2 - 1);
-  }
-  let pk = 0; for (let k = 0; k < n; k++) { out[k] = Math.tanh(out[k] * 1.3); pk = Math.max(pk, Math.abs(out[k])); }
-  const g = .85 / (pk || 1); for (let k = 0; k < n; k++) { L[k] = out[k] * g; R[k] = (k >= 90 ? out[k - 90] : 0) * g * .97; }
-  return [L, R];
-}
-async function buildAudio(TL) {
-  const dur = TL.total, len = Math.ceil(dur * SR), hasVoice = TL.scenes.some(s => state.voices[s.key]);
-  if (state.music.mode === 'none' && !hasVoice) return null;
-  const oc = new OfflineAudioContext(2, len, SR);
-  if (state.music.mode !== 'none') {
-    let buf;
-    if (state.music.mode === 'builtin') { const [l, r] = synthMusic(dur, (TL.scenes.find(x => x.type === 'price') || { start: 2.8 }).start, D().layout === 'magazine' ? 'luxury' : D().layout === 'bold' ? 'bright' : ''); buf = oc.createBuffer(2, len, SR); buf.copyToChannel(l, 0); buf.copyToChannel(r, 1); }
-    else buf = state.music.buffer;
-    if (buf) {
-      const src = oc.createBufferSource(); src.buffer = buf; src.loop = state.music.mode === 'upload';
-      const g = oc.createGain(), base = state.music.vol * (state.music.mode === 'upload' ? .8 : 1), duck = base * .3;
-      g.gain.setValueAtTime(0, 0); g.gain.linearRampToValueAtTime(base, .4);
-      for (const s of TL.scenes) { const v = state.voices[s.key]; if (!v) continue; const a = s.vStart, b = s.vEnd;
-        g.gain.setValueAtTime(base, Math.max(.41, a - .3)); g.gain.linearRampToValueAtTime(duck, a); g.gain.setValueAtTime(duck, b); g.gain.linearRampToValueAtTime(base, b + .4); }
-      g.gain.setValueAtTime(base, Math.max(.5, dur - 2)); g.gain.linearRampToValueAtTime(0, dur);
-      src.connect(g).connect(oc.destination); src.start(0);
-    }
-  }
-  for (const s of TL.scenes) { const v = state.voices[s.key]; if (!v) continue; const src = oc.createBufferSource(); src.buffer = v; src.connect(oc.destination); src.start(s.vStart); }
-  return await oc.startRendering();
-}
-
 /* ======================= EXPORT ======================= */
 const status = m => $('#status').textContent = m, bar = p => $('#bar').style.width = (p * 100).toFixed(1) + '%';
 async function pickVideo() {
-  const tries = [['avc1.640028', 'avc'], ['avc1.4d0028', 'avc'], ['avc1.42003e', 'avc'], ['avc1.420028', 'avc'], ['vp09.00.40.08', 'vp9']];
+  const Q = QUALITY[FX().quality] || QUALITY.high, tries = [...(Q.fps > 30 ? [['avc1.64002a', 'avc'], ['avc1.4d002a', 'avc']] : []), ['avc1.640028', 'avc'], ['avc1.4d0028', 'avc'], ['avc1.42003e', 'avc'], ['avc1.420028', 'avc'], ['vp09.00.40.08', 'vp9']];
   for (const [codec, mux] of tries) for (const hw of ['prefer-hardware', 'no-preference']) {
-    const cfg = { codec, width: W, height: H, bitrate: 5e6, framerate: FPS, hardwareAcceleration: hw, latencyMode: 'quality' }; if (mux === 'avc') cfg.avc = { format: 'avc' };
+    const cfg = { codec, width: W, height: H, bitrate: Q.bitrate, bitrateMode: 'variable', framerate: Q.fps, hardwareAcceleration: hw, latencyMode: 'quality' }; if (mux === 'avc') cfg.avc = { format: 'avc' };
     try { const r = await VideoEncoder.isConfigSupported(cfg); if (r.supported) return { cfg, mux }; } catch (e) { }
   }
   return null;
@@ -1115,7 +1191,7 @@ async function pickVideo() {
 async function pickAudio() {
   if (!('AudioEncoder' in window)) return null;
   for (const [codec, mux] of [['mp4a.40.2', 'aac'], ['opus', 'opus']]) {
-    const cfg = { codec, sampleRate: SR, numberOfChannels: 2, bitrate: 160000 };
+    const cfg = { codec, sampleRate: SR, numberOfChannels: 2, bitrate: 192000 };
     try { const r = await AudioEncoder.isConfigSupported(cfg); if (r.supported) return { cfg, mux }; } catch (e) { }
   }
   return null;
@@ -1125,19 +1201,18 @@ $('#exportBtn').onclick = async () => {
   if (!('VideoEncoder' in window)) { showWarn('This browser cannot create videos. Please open this page in Google Chrome or Microsoft Edge on a laptop or Android phone.'); return; }
   if (!state.client || !state.client.sub.usable) { lock(); return; }
   if (!state.photos.length) { toast('Add at least one photo or video first.'); return; }
-  if (playing) $('#playBtn').click();
+  if (playing) stopPlay();
   const btn = $('#exportBtn'); btn.disabled = true; exporting = true; $('#res').style.display = 'none'; $('#supportWarn').style.display = 'none';
   try {
-    await document.fonts.ready;
-    const TL = timeline(), frames = Math.ceil(TL.total * FPS);
+    await document.fonts.ready; const notes = [];
     status('Preparing…'); bar(0);
-    const vsel = await pickVideo(); if (!vsel) throw new Error('No supported video encoder in this browser. Use Chrome or Edge.');
+    let vsel = await pickVideo(); if (!vsel && FX().quality === 'ultra') { FX().quality = 'high'; vsel = await pickVideo(); notes.push('This device cannot make 60 fps videos, so this one is 30 fps.'); renderFx(); } if (!vsel) throw new Error('No supported video encoder in this browser. Use Chrome or Edge.');
     status('Checking your plan…');
     const rs = await api('/api/reel-start', { method: 'POST' }); state.client.usage = rs.usage; renderAccount();
-    status('Mixing voice and music…');
-    const audio = await buildAudio(TL); const asel = audio ? await pickAudio() : null;
-    const notes = [];
     if (vsel.mux !== 'avc') notes.push('H.264 is not available in this browser, so the video uses VP9 — it may not upload to Instagram. Use Chrome/Edge on Windows, Mac or Android.');
+    FPS = vsel.cfg.framerate; const TL = timeline(), frames = Math.ceil(TL.total * FPS);
+    status('Mixing voice, music and sound effects…');
+    const audio = await buildAudio(TL), asel = audio ? await pickAudio() : null;
     if (audio && !asel) notes.push('This browser cannot encode audio, so the video has no sound.');
     if (asel && asel.mux === 'opus') notes.push('Sound uses Opus (AAC not available here). For Instagram, create the video in Chrome on Windows/Mac/Android.');
     const muxer = new Mp4Muxer.Muxer({ target: new Mp4Muxer.ArrayBufferTarget(), video: { codec: vsel.mux, width: W, height: H, frameRate: FPS },
@@ -1154,7 +1229,7 @@ $('#exportBtn').onclick = async () => {
       await ae.flush(); ae.close();
     }
     const ve = new VideoEncoder({ output: (c, m) => muxer.addVideoChunk(c, m), error: e => encErr = e }); ve.configure(vsel.cfg);
-    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const cx = cv.getContext('2d');
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const cx = cv.getContext('2d', { alpha: false });
     const t0 = performance.now();
     for (let i = 0; i < frames; i++) {
       if (encErr) throw encErr;
@@ -1176,9 +1251,9 @@ $('#exportBtn').onclick = async () => {
     bar(1); status(`✓ Done · ${(blob.size / 1048576).toFixed(1)} MB · ${TL.total.toFixed(1)} sec — tap Download`);
     if (notes.length) showWarn(notes.join(' '));
     if (state.autoShuffle) { shuffleDesign(true); status(`✓ Done · ${(blob.size / 1048576).toFixed(1)} MB — tap Download. Next reel will use a new design (${LAYOUTS[state.design.layout].name} · ${PALETTES[state.design.palette].name}).`); }
-    window.__lastExport = { size: blob.size, video: vsel.mux, audio: asel && asel.mux, dur: TL.total, blob };
+    window.__lastExport = { size: blob.size, video: vsel.mux, audio: asel && asel.mux, dur: TL.total, fps: vsel.cfg.framerate, blob };
   } catch (e) { console.error(e); status('✕ ' + (e.message || e)); window.__lastExport = { error: String(e && e.message || e) }; if (e.status === 402) refreshMe(); }
-  btn.disabled = false; exporting = false;
+  btn.disabled = false; exporting = false; FPS = 30;
 };
 function showWarn(m) { const w = $('#supportWarn'); w.textContent = m; w.style.display = 'block'; }
 
@@ -1192,6 +1267,7 @@ async function applyClient(c, first) {
     let d = null; try { d = JSON.parse(LS.get('reelDesign_' + c.id, 'null')); } catch (e) { }
     const def = LAYOUTS[c.template] ? { layout: c.template, palette: 'brand', font: 'modern' } : LEGACY[c.template] || LEGACY.classic;
     state.design = Object.assign({ layout: 'card', palette: 'brand', font: 'modern', grain: false }, d && LAYOUTS[d.layout] ? d : def);
+    loadFx(); renderFx();
     if (c.brandOnly || !PALETTES[state.design.palette]) state.design.palette = 'brand';
     state.autoShuffle = LS.get('reelAutoShuf', '1') === '1'; state.thumbFirst = LS.get('reelThumbFirst', '1') === '1';
     setLang(c.lang || 'en', true);
@@ -1266,7 +1342,7 @@ $('#demoBtn').onclick = async () => {
 
 /* ======================= INIT ======================= */
 (async () => {
-  renderStyles(); syncForm();
+  renderStyles(); renderFx(); syncForm();
   if (!('VideoEncoder' in window)) showWarn('This browser cannot create videos. Please use Google Chrome or Microsoft Edge (laptop or Android).');
   await Promise.all(['400', '500', '700'].map(w => document.fonts.load(`${w} 40px Poppins`)).concat(document.fonts.load('700 40px "Playfair Display"'), document.fonts.load('400 40px "Bebas Neue"')));
   $('#lCode').value = LS.get('reelCode', '');
@@ -1275,7 +1351,7 @@ $('#demoBtn').onclick = async () => {
   else $('#loginOv').classList.add('on');
   refresh(true);
   window.__ready = true;
-  window.__dbg = { state, timeline, drawFrame, refresh, renderPhotos, makeVideo, addFiles, pv, TH, renderScene, buildScenes, setDesign, shuffleDesign, renderThumbCanvas, LAYOUTS, PALETTES };
+  window.__dbg = { state, timeline, drawFrame, refresh, renderPhotos, makeVideo, addFiles, pv, TH, renderScene, buildScenes, setDesign, shuffleDesign, renderThumbCanvas, LAYOUTS, PALETTES, syncVideos, setFx, fxFrom, buildAudio, FX_STYLES, TR, TR_SETS, transOf, getGL, hsh, setVoice, SR };
 })();
 }
 </script>

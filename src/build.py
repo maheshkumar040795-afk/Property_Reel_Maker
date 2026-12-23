@@ -15,6 +15,7 @@ fonts['DISPLAY'] = base64.b64encode(open(os.path.join(here, 'vendor', 'bebas-neu
 fonts['SERIF'] = base64.b64encode(open(os.path.join(here, 'vendor', 'playfair-display-latin-700-normal.woff2'), 'rb').read()).decode()
 s = open(os.path.join(here, 'app.html')).read()
 for k, v in fonts.items(): s = s.replace(f'__FONT_{k}__', v)
+for k, f in [('ENGINE', 'fx.js'), ('MUSIC', 'music.js')]: s = s.replace(f'__FX_{k}__', open(os.path.join(here, 'fx', f)).read())
 s = s.replace('__MP4MUXER__', open(os.path.join(here, 'vendor', 'mp4-muxer.js')).read())
 s = s.replace('__DEMO_IMAGES__', open(os.path.join(here, 'demo.json')).read())
 s = s.replace('__API_URL__', cfg['api'].rstrip('/'))

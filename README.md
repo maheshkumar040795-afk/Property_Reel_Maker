@@ -12,10 +12,22 @@ Browser tool that turns property photos, video clips and details into vertical (
 | `src/` | Source + build script for `index.html` |
 
 ## Designs
-6 layouts (Card, Split, Magazine, Bold, Minimal, Polaroid) × 10 colour sets + brand colours × 3 fonts (Modern, Elegant, Bold).
+8 layouts (Card, Split, Magazine, Bold, Minimal, Polaroid, Glass, Cinema) × 10 colour sets + brand colours × 3 fonts (Modern, Elegant, Bold).
 **Shuffle** picks a new combination; **New design after every video** (on by default) makes every reel look different.
 Admin → client → *Starting design* (or 🎲 Random) and *Use only brand colours*.
 **Cover image**: 1080×1920 JPG thumbnail for Instagram/YouTube/WhatsApp; the video can also start with it.
+
+## Video effects
+One tap sets everything: **Cinematic**, **Luxury**, **Energetic** or **Clean**. "Change individual effects" opens the details.
+- **Photos and clips:** auto-enhance (brightness, white balance, clarity, sharpness) + 5 colour looks.
+- **Camera:** 3D depth, zoom, pan. Each photo can have its own movement. Large landscape photos fill the screen and pan.
+- **Transitions:** whip pan, zoom blur, spin, light burn, brand-colour wipe, slices, soft fade.
+- **Extras:** fast opening, counting price, word-by-word titles and subtitles, light leaks, gold dust, bokeh.
+- **Sound:** 4 built-in music styles, scene changes on the beat, sound effects, voice clean-up, preview with sound.
+- **Quality:** Small file (6 Mbps), High (14 Mbps, default), Ultra smooth 60 fps (22 Mbps).
+
+Camera, colours and transitions use the device's graphics (WebGL2). Without it, the tool falls back to simple zooms and fades.
+Code: `src/fx/fx.js` (effects) and `src/fx/music.js` (music and sound).
 
 ## Plans (enforced on the server)
 
@@ -78,7 +90,7 @@ Open `admin.html` → **⚙ Settings** → paste your ElevenLabs key as the **de
 - **Not paid:** after expiry + 3 grace days the tool locks (no voice, no export) until payment.
 - **Usage:** admin shows reels and AI voice used this month for every client.
 
-## Rebuilding `index.html` after editing `src/app.html`
+## Rebuilding `index.html` after editing `src/app.html` or `src/fx/`
 ```
 pip install fonttools brotli
 python3 src/build.py
