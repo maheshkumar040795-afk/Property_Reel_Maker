@@ -217,8 +217,8 @@ function wordCaption(ctx, s, k) {
   const ws = s.trim().split(/\s+/); if (!ws[0]) return; const P = PAL(), wt = ws.map(w => w.length + 2 + (/[.,!?:]$/.test(w) ? 3 : 0)), tot = wt.reduce((a, b) => a + b, 0);
   let acc = 0, cur = ws.length - 1; for (let i = 0; i < ws.length; i++) { acc += wt[i]; if (k * tot < acc) { cur = i; break; } }
   ctx.save(); const z = 52; setFont(ctx, 700, z); const gap = 20, groups = []; let g = [], gw = 0;
-  ws.forEach((w, i) => { const ww = ctx.measureText(w).width; if (g.length && (gw + gap + ww > 860 || g.length >= 5)) { groups.push([g, gw]); g = []; gw = 0; } gw += (g.length ? gap : 0) + ww; g.push([w, ww, i]); }); groups.push([g, gw]);
-  const [G, wid] = groups.find(([q]) => q[q.length - 1][2] >= cur), y = 1690; ctx.textBaseline = 'middle'; const f = Math.min(1, 900 / wid); ctx.translate(W / 2, y + 45); ctx.scale(f, f); let x = -wid / 2;
+  ws.forEach((w, i) => { const ww = ctx.measureText(w).width; if (g.length && (gw + gap + ww > 780 || g.length >= 5)) { groups.push([g, gw]); g = []; gw = 0; } gw += (g.length ? gap : 0) + ww; g.push([w, ww, i]); }); groups.push([g, gw]);
+  const [G, wid] = groups.find(([q]) => q[q.length - 1][2] >= cur), y = 1412; ctx.textBaseline = 'middle'; const f = Math.min(1, 820 / wid); ctx.translate(W / 2, y + 45); ctx.scale(f, f); let x = -wid / 2;
   G.forEach(([w, ww, i]) => { const on = i === cur; if (on) { rr(ctx, x - 14, -40, ww + 28, 80, 16); ctx.fillStyle = P.accent; ctx.fill(); ctx.fillStyle = P.main; } else { ctx.lineJoin = 'round'; ctx.lineWidth = 12; ctx.strokeStyle = 'rgba(0,0,0,.72)'; ctx.strokeText(w, x, 3); ctx.fillStyle = '#fff'; } ctx.fillText(w, x, 3); x += ww + gap; });
   ctx.restore();
 }

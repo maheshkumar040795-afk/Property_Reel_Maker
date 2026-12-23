@@ -29,6 +29,9 @@ One tap sets everything: **Cinematic**, **Luxury**, **Energetic** or **Clean**. 
 Camera, colours and transitions use the device's graphics (WebGL2). Without it, the tool falls back to simple zooms and fades.
 Code: `src/fx/fx.js` (effects) and `src/fx/music.js` (music and sound).
 
+## Instagram, Facebook and WhatsApp
+One MP4 (1080×1920) fits Instagram Reels, Facebook Reels and WhatsApp Status. Text stays clear of the buttons and captions those apps draw. File size is capped below 64 MB. WhatsApp Status allows 90 seconds; the page warns if the reel is longer.
+
 ## Plans (enforced on the server)
 
 | Plan | ₹ / 30 days | Reels / month | Voice | Extras |
@@ -71,13 +74,13 @@ Do **not** add `MOCK_TTS` (only for local testing).
 ### 4. Point the pages to your Worker
 Edit `config.js` on GitHub and paste your Worker URL. Commit.
 
-### 5. Cashfree (automatic renewals)
-1. Cashfree dashboard → **Payment Gateway → Developers → API Keys** → copy **App ID** and **Secret Key** → add as `CF_APP_ID` / `CF_SECRET`.
-2. **Developers → Webhooks → Add** → URL `https://reel-api.yourname.workers.dev/api/pay/webhook` → events **Payment success**.
-3. Whitelist your domain `maheshkumar040795-afk.github.io` in Cashfree if asked.
-4. Test with `CF_ENV = sandbox` and Cashfree test keys first, then switch to production keys.
+### 5. Payments by Google Pay / UPI
+1. Edit `config.js` → `REEL_UPI.id` → your UPI ID (Google Pay → your photo → UPI ID). Commit.
+2. Clients tap **Renew** (or **See plans and subscribe** on the login page) → Google Pay opens, or they scan the QR, with your name and the amount filled in.
+3. They enter the UPI transaction ID and it reaches you on WhatsApp.
+4. **Check that the money is in your bank/Google Pay**, then admin → **✓ Mark paid** → 30 days added.
 
-When a client pays, the Worker confirms with Cashfree and adds **30 days** automatically. UPI/cash payments: use **Mark paid** in admin.
+There is no payment gateway, so the tool cannot confirm payments by itself. The old Cashfree code is still in the Worker but the page no longer uses it.
 
 ### 6. ElevenLabs
 Open `admin.html` → **⚙ Settings** → paste your ElevenLabs key as the **default key** (write-only). For each Standard/Premium client: clone their voice in ElevenLabs, paste the **Voice ID** in the client's Edit screen, then **▶ Test voice**. Optionally give a client their own key (with a credit limit) so usage is separated.

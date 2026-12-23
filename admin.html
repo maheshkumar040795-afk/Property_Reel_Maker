@@ -273,6 +273,7 @@ input[type=color]{width:100%;height:40px;border:1.5px solid var(--line);border-r
 
 <div class="toast" id="toast"></div>
 
+<script src="config.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -322,7 +323,7 @@ function render() {
     .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
   const warn = [];
   if (!SETTINGS.hasDefaultKey && !CLIENTS.some(c => c.hasOwnKey)) warn.push('No ElevenLabs key saved yet — open ⚙ Settings to add your default key.');
-  if (!SETTINGS.cashfree) warn.push('Cashfree is not connected, so clients cannot pay online yet. Use "Mark paid" for UPI/cash.');
+  if (!((window.REEL_UPI || {}).id || '').trim()) warn.push('Your UPI ID is empty in config.js, so clients cannot pay by Google Pay yet.');
   if (SETTINGS.mock) warn.push('TEST MODE: AI voice is fake (MOCK_TTS=1). Remove it before going live.');
   $('#setupWarn').style.display = warn.length ? '' : 'none'; $('#setupWarn').innerHTML = warn.map(esc).join('<br>');
   const q = $('#q').value.toLowerCase(), f = $('#fState').value;
